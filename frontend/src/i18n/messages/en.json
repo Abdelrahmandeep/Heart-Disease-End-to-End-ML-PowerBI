@@ -1,0 +1,165 @@
+{
+  "nav": {
+    "home": "Home",
+    "predict": "Predict",
+    "dashboard": "Dashboard",
+    "about": "About Us",
+    "docs": "API Docs",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "language": "العربية"
+  },
+  "hero": {
+    "title": "Heart Disease Risk Prediction",
+    "subtitle": "An intelligent medical system powered by AI for early detection and risk assessment of heart disease",
+    "cta_predict": "Start Diagnosis",
+    "cta_dashboard": "View Dashboard",
+    "badge": "AI-Powered Medical System"
+  },
+  "stats": {
+    "patients": "Patients Analyzed",
+    "models": "ML Models Trained",
+    "roc_auc": "ROC-AUC Score",
+    "recall": "Recall Rate"
+  },
+  "features": {
+    "title": "Powerful Features",
+    "subtitle": "Built with cutting-edge technology for accurate and explainable predictions",
+    "ai_prediction": {
+      "title": "AI Prediction",
+      "description": "LightGBM V2 model optimized with Bayesian hyperparameter tuning for maximum accuracy"
+    },
+    "shap": {
+      "title": "Explainable AI",
+      "description": "SHAP waterfall charts explain exactly why each prediction was made"
+    },
+    "clustering": {
+      "title": "Patient Clustering",
+      "description": "K-Means segmentation groups patients into 5 distinct risk profiles"
+    },
+    "dashboard": {
+      "title": "Interactive Dashboard",
+      "description": "Real-time analytics with geographic, demographic, and temporal insights"
+    }
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "step1": {
+      "title": "Enter Patient Data",
+      "description": "Fill in demographics, health metrics, and lifestyle information"
+    },
+    "step2": {
+      "title": "AI Analysis",
+      "description": "Our model processes the data through advanced feature engineering and prediction"
+    },
+    "step3": {
+      "title": "Get Results & Explanation",
+      "description": "Receive a detailed diagnosis with SHAP explanations and risk assessment"
+    }
+  },
+  "cta": {
+    "title": "Ready to Try?",
+    "subtitle": "Start using our AI-powered heart disease risk prediction system today",
+    "button": "Try It Now — Free"
+  },
+  "predict": {
+    "title": "Heart Disease Risk Prediction",
+    "subtitle": "Enter patient data below to get an AI-powered risk assessment",
+    "step1": "Demographics",
+    "step2": "Health Metrics",
+    "step3": "Lifestyle",
+    "next": "Next",
+    "prev": "Previous",
+    "submit": "Predict Risk",
+    "age": "Age Range",
+    "sex": "Sex",
+    "race": "Race/Ethnicity",
+    "bmi": "BMI (Body Mass Index)",
+    "genHealth": "General Health",
+    "physicalHealth": "Physical Health Days",
+    "mentalHealth": "Mental Health Days",
+    "sleepTime": "Sleep Hours",
+    "diffWalking": "Difficulty Walking",
+    "stroke": "History of Stroke",
+    "diabetic": "Diabetes Status",
+    "asthma": "Asthma",
+    "kidneyDisease": "Kidney Disease",
+    "skinCancer": "Skin Cancer",
+    "smoking": "Smoking (100+ cigarettes)",
+    "alcohol": "Heavy Alcohol Drinking",
+    "physicalActivity": "Physical Activity",
+    "yes": "Yes",
+    "no": "No",
+    "male": "Male",
+    "female": "Female"
+  },
+  "results": {
+    "title": "Prediction Results",
+    "probability": "Risk Probability",
+    "diagnosis": "Diagnosis",
+    "positive": "POSITIVE — Heart Disease Risk Detected",
+    "negative": "NEGATIVE — Low Risk",
+    "riskScore": "Risk Score",
+    "riskTier": "Risk Level",
+    "segment": "Patient Segment",
+    "shapTitle": "Factor Contributions (SHAP)",
+    "shapDescription": "How each factor contributed to the prediction",
+    "save": "Save Diagnosis",
+    "print": "Print Report",
+    "newPrediction": "New Prediction"
+  },
+  "dashboard": {
+    "title": "Analytics Dashboard",
+    "subtitle": "Comprehensive insights from 319,795 patients",
+    "totalPatients": "Total Patients",
+    "hdPercentage": "Heart Disease Rate",
+    "avgRisk": "Average Risk Score",
+    "avgAge": "Average Age",
+    "segments": "Patient Segments",
+    "riskDist": "Risk Distribution",
+    "ageAnalysis": "Age Group Analysis",
+    "geographic": "Geographic Distribution",
+    "trends": "Disease Trends",
+    "featureImportance": "Feature Importance",
+    "modelPerformance": "Model Performance"
+  },
+  "about": {
+    "title": "About the Project",
+    "subtitle": "DEPI 2026 Graduation Project — Heart Disease Prediction System",
+    "projectStory": "Project Story",
+    "techStack": "Technology Stack",
+    "team": {
+      "abdelrahman": {
+        "name": "Abdelrahman Elnaggar",
+        "role": "Machine Learning & AI Pipeline + Power BI Dashboard"
+      }
+    }
+  },
+  "auth": {
+    "loginTitle": "Welcome Back",
+    "loginSubtitle": "Sign in to access the prediction system",
+    "registerTitle": "Create Account",
+    "registerSubtitle": "Join the heart disease prediction platform",
+    "email": "Email Address",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "fullName": "Full Name",
+    "role": "Account Type",
+    "doctor": "Doctor",
+    "patient": "Patient",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "signUp": "Sign Up",
+    "signIn": "Sign In"
+  },
+  "footer": {
+    "description": "An AI-powered medical system for heart disease risk prediction and analysis.",
+    "quickLinks": "Quick Links",
+    "contact": "Contact",
+    "rights": "All rights reserved.",
+    "madeWith": "Made with ❤️ by DEPI 2026 Team"
+  }
+}

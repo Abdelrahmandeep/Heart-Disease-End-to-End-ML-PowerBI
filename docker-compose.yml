@@ -1,0 +1,67 @@
+# ============================================================
+# Docker Compose — Heart Disease Prediction Platform
+# Services: PostgreSQL + FastAPI Backend + Next.js Frontend
+# ============================================================
+
+services:
+  # ── PostgreSQL Database ────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    container_name: heart_disease_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: heart_disease_db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-heartdisease2026}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01_init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d heart_disease_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── FastAPI Backend ────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: heart_disease_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://admin:${DB_PASSWORD:-heartdisease2026}@db:5432/heart_disease_db
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production-please}
+      DEBUG: "false"
+      CORS_ORIGINS: '["http://localhost:3000","https://localhost:3000"]'
+      MODEL_PATH: /app/ml/best_model_v2.pkl
+      SCALER_PATH: /app/ml/scaler.pkl
+      FEATURE_NAMES_PATH: /app/ml/feature_names.pkl
+    volumes:
+      - ./backend:/app
+      - ./Machine Learning/outputs/v2:/app/ml/external:ro
+
+  # ── Next.js Frontend ──────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: heart_disease_web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+
+volumes:
+  pgdata:
+    driver: local

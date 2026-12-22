@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════
+   Heart Disease Prediction — Global Design Tokens
+   ═══════════════════════════════════════════════════════════ */
+
+@theme inline {
+  /* ── Colors ────────────────────────────────────────────── */
+  --color-primary: #E74C3C;
+  --color-primary-dark: #C0392B;
+  --color-primary-light: #FF6B6B;
+  --color-secondary: #2C3E50;
+  --color-accent: #3498DB;
+  --color-accent-light: #5DADE2;
+  --color-success: #27AE60;
+  --color-success-light: #2ECC71;
+  --color-warning: #F39C12;
+  --color-warning-light: #F1C40F;
+  --color-danger: #E74C3C;
+  --color-critical: #8E44AD;
+  --color-critical-light: #9B59B6;
+
+  /* ── Dark Mode Background ─────────────────────────────── */
+  --color-bg-primary: #0A0A14;
+  --color-bg-secondary: #0F0F1A;
+  --color-bg-tertiary: #1A1A2E;
+  --color-bg-card: #16213E;
+  --color-bg-card-hover: #1B2A4A;
+  --color-bg-glass: rgba(22, 33, 62, 0.7);
+
+  /* ── Text ──────────────────────────────────────────────── */
+  --color-text-primary: #F0F0F0;
+  --color-text-secondary: #A0AEC0;
+  --color-text-muted: #718096;
+
+  /* ── Borders ───────────────────────────────────────────── */
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(255, 255, 255, 0.15);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Base Styles
+   ═══════════════════════════════════════════════════════════ */
+
+body {
+  background: linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 50%, var(--color-bg-tertiary) 100%);
+  color: var(--color-text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-card);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-bg-card-hover);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Component Utilities
+   ═══════════════════════════════════════════════════════════ */
+
+/* Glassmorphism card */
+.glass-card {
+  background: var(--color-bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+.glass-card:hover {
+  border-color: var(--color-border-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 50%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effects */
+.glow-red {
+  box-shadow: 0 0 20px rgba(231, 76, 60, 0.3), 0 0 60px rgba(231, 76, 60, 0.1);
+}
+.glow-green {
+  box-shadow: 0 0 20px rgba(39, 174, 96, 0.3), 0 0 60px rgba(39, 174, 96, 0.1);
+}
+.glow-blue {
+  box-shadow: 0 0 20px rgba(52, 152, 219, 0.3), 0 0 60px rgba(52, 152, 219, 0.1);
+}
+.glow-purple {
+  box-shadow: 0 0 20px rgba(142, 68, 173, 0.3), 0 0 60px rgba(142, 68, 173, 0.1);
+}
+
+/* Animated gradient border */
+.animated-border {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.animated-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent), var(--color-critical));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: borderRotate 4s linear infinite;
+}
+
+@keyframes borderRotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Pulse animation for risk indicators */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float {
+  animation: float 3s ease-in-out infinite;
+}
