@@ -2,13 +2,11 @@
 
 هذا الملف هو التوثيق الفني الكامل والأكاديمي لمشروع التخرج الخاص بنا. تم إعداده بأسلوب علمي رصين وباللهجة المصرية الطبية المبسطة ليكون دليلنا الشامل والوحيد للمراجعة ومناقشة المشروع أمام لجنة التحكيم ونيل الدرجة النهائية بإذن الله.
 
-### 👥 فريق العمل (Project Team)
+### 👤 مطور المشروع (Project Author)
 
 | الاسم | الدور والمسئولية |
 | :--- | :--- |
-| **Ali Khalid** | Project Manager & Team Leader |
-| **Abdelrahman Alnaggar** | Machine Learning & AI Pipeline + Power BI Dashboard |
-| **Ahmed Elsayed** | Excel Data Analysis + SQL Database & Querying |
+| **Abdelrahman Elnaggar** | Machine Learning, AI Pipeline, Full-Stack Web App & Power BI Dashboard |
 
 ---
 

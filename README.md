@@ -1,4 +1,4 @@
-# 🫀 Heart Disease Diagnosis, Prediction & Analysis — DEPI Graduation Project 2026
+# 🫀 Heart Disease Diagnosis, Prediction & Analysis — 2026
 
 > **مشروع التخرج لعام 2026 — نظام طبي ذكي متكامل للتنبؤ بمخاطر أمراض القلب وتحليل البيانات**
 > 
@@ -19,14 +19,11 @@ This graduation project delivers an end-to-end medical decision support system. 
 
 ---
 
-## 👥 Project Team (فريق العمل)
+## 👤 Project Author (مطور المشروع)
 
 | Name | Role |
 |------|------|
-| **Ali Khalid** | Project Manager & Team Leader |
-| **Abdelrahman Alnaggar** | Machine Learning & AI Pipeline + Power BI Dashboard |
-| **Ahmed Elsayed** | Excel Data Analysis + SQL Database & Querying |
-| **Ali Khaled** |
+| **Abdelrahman Elnaggar** | Machine Learning, AI Pipeline, Full-Stack Web App & Power BI Dashboard |
 
 ---
 
@@ -38,10 +35,7 @@ Final Project/
 ├── Project_Documentation_AR.md     # Comprehensive academic & technical documentation in Arabic
 ├── .gitignore                     # Excludes temporary and extremely large files (like raw datasets)
 │
-├── Excel/                         # 1. Excel Component
-│   └── DEPI Graduation Project.zip (Compressed archive of the 113.8MB Excel project; extract to view)
-│
-├── sql/                           # 2. SQL Component (Medallion Architecture)
+├── sql/                           # 1. SQL Component (Medallion Architecture)
 │   ├── 01_CreateDatabase.sql      # Database initialization
 │   ├── 02_StagingLayer.sql        # Staging layer tables
 │   ├── 03_BronzeLayer.sql         # Raw data ingestion
@@ -97,8 +91,8 @@ For a highly detailed technical breakdown of the machine learning pipeline, data
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/nhahub/NHA-4-210.git
-cd NHA-4-210
+git clone https://github.com/Abdelrahmandeep/Heart-Disease-End-to-End-ML-PowerBI.git
+cd Heart-Disease-End-to-End-ML-PowerBI
 ```
 
 ### 2. Install Python Dependencies
@@ -123,4 +117,4 @@ streamlit run "Machine Learning/app.py"
 
 ---
 
-*Developed with ❤️ by **Abdelrahman Alnaggar** & **Ahmed Elsayed** — DEPI R1 Graduation Project, 2026.*
+*Developed with ❤️ by **Abdelrahman Elnaggar** — 2026.*
