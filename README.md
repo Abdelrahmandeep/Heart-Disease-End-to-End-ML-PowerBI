@@ -1,6 +1,6 @@
 # 🫀 Heart Disease Diagnosis, Prediction & Analysis — 2026
 
-> **مشروع التخرج لعام 2026 — نظام طبي ذكي متكامل للتنبؤ بمخاطر أمراض القلب وتحليل البيانات**
+> ** — نظام طبي ذكي متكامل للتنبؤ بمخاطر أمراض القلب وتحليل البيانات**
 > 
 > A comprehensive graduation project merging **Data Engineering (SQL, Star Schema)**, **Data Analysis (Excel, Power BI)**, and **Machine Learning & Explainable AI (Python, LightGBM, Streamlit, SHAP)** to predict and analyze heart disease risk using the CDC BRFSS dataset (319,795 patients).
 
