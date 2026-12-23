@@ -1,0 +1,31 @@
+{
+  "model_name": "LR_Raw_Baseline",
+  "strategy": "class_weight",
+  "params": {
+    "C": 1.0,
+    "max_iter": 1000
+  },
+  "train_time_sec": 2.51,
+  "val_roc_auc": 0.836639,
+  "val_pr_auc": 0.340376,
+  "val_brier_uncal": 0.168542,
+  "val_log_loss_uncal": 0.507023,
+  "val_metrics_at_0_50": {
+    "threshold": 0.5,
+    "roc_auc": 0.836639,
+    "pr_auc": 0.340376,
+    "brier": 0.168542,
+    "log_loss": 0.507023,
+    "f1": 0.343435,
+    "recall": 0.773148,
+    "specificity": 0.744637,
+    "precision": 0.220746,
+    "accuracy": 0.747076,
+    "tn": 32662,
+    "fp": 11201,
+    "fn": 931,
+    "tp": 3173
+  },
+  "feature_set": "raw_baseline",
+  "n_features": 23
+}

@@ -1,0 +1,39 @@
+{
+  "model_name": "LightGBM",
+  "strategy": "class_weight",
+  "params": {
+    "n_estimators": 600,
+    "num_leaves": 15,
+    "learning_rate": 0.013697411322973887,
+    "min_child_samples": 34,
+    "subsample": 0.6011116074816736,
+    "colsample_bytree": 0.8471909000956831,
+    "reg_alpha": 0.06503713350905774,
+    "reg_lambda": 0.047267555587476924
+  },
+  "train_time_sec": 7.66,
+  "val_roc_auc": 0.839239,
+  "val_pr_auc": 0.345516,
+  "val_brier_uncal": 0.170032,
+  "val_log_loss_uncal": 0.497189,
+  "val_metrics_at_0_50": {
+    "threshold": 0.5,
+    "roc_auc": 0.839239,
+    "pr_auc": 0.345516,
+    "brier": 0.170032,
+    "log_loss": 0.497189,
+    "f1": 0.337218,
+    "recall": 0.80385,
+    "specificity": 0.722705,
+    "precision": 0.213362,
+    "accuracy": 0.729647,
+    "tn": 31700,
+    "fp": 12163,
+    "fn": 805,
+    "tp": 3299
+  },
+  "feature_set": "no_bmi_30",
+  "n_features": 30,
+  "optuna_best_cv_roc_auc": 0.842814,
+  "optuna_trials_completed": 25
+}

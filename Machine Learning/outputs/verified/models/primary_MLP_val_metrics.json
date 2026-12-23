@@ -1,0 +1,40 @@
+{
+  "model_name": "MLP",
+  "strategy": "class_weight",
+  "params": {
+    "hidden_layer_sizes": [
+      128,
+      64
+    ],
+    "activation": "tanh",
+    "alpha": 8.17949947521167e-05,
+    "learning_rate_init": 0.0005958389350068958,
+    "batch_size": 256,
+    "max_iter": 60
+  },
+  "train_time_sec": 46.11,
+  "val_roc_auc": 0.839027,
+  "val_pr_auc": 0.344741,
+  "val_brier_uncal": 0.065703,
+  "val_log_loss_uncal": 0.227108,
+  "val_metrics_at_0_50": {
+    "threshold": 0.5,
+    "roc_auc": 0.839027,
+    "pr_auc": 0.344741,
+    "brier": 0.065703,
+    "log_loss": 0.227108,
+    "f1": 0.117647,
+    "recall": 0.065058,
+    "specificity": 0.99617,
+    "precision": 0.613793,
+    "accuracy": 0.916505,
+    "tn": 43695,
+    "fp": 168,
+    "fn": 3837,
+    "tp": 267
+  },
+  "feature_set": "no_bmi_30",
+  "n_features": 30,
+  "optuna_best_cv_roc_auc": 0.843298,
+  "optuna_trials_completed": 15
+}

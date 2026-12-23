@@ -1,0 +1,33 @@
+{
+  "model_name": "Logistic_Regression",
+  "strategy": "class_weight",
+  "params": {
+    "C": 0.032336698580784966,
+    "max_iter": 1000
+  },
+  "train_time_sec": 4.06,
+  "val_roc_auc": 0.836685,
+  "val_pr_auc": 0.340422,
+  "val_brier_uncal": 0.169468,
+  "val_log_loss_uncal": 0.505347,
+  "val_metrics_at_0_50": {
+    "threshold": 0.5,
+    "roc_auc": 0.836685,
+    "pr_auc": 0.340422,
+    "brier": 0.169468,
+    "log_loss": 0.505347,
+    "f1": 0.341037,
+    "recall": 0.780214,
+    "specificity": 0.738458,
+    "precision": 0.218209,
+    "accuracy": 0.742031,
+    "tn": 32391,
+    "fp": 11472,
+    "fn": 902,
+    "tp": 3202
+  },
+  "feature_set": "no_bmi_30",
+  "n_features": 30,
+  "optuna_best_cv_roc_auc": 0.842824,
+  "optuna_trials_completed": 12
+}

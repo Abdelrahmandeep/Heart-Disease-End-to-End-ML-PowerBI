@@ -1,0 +1,37 @@
+{
+  "model_name": "LightGBM",
+  "strategy": "class_weight",
+  "params": {
+    "n_estimators": 600,
+    "num_leaves": 15,
+    "learning_rate": 0.013697411322973887,
+    "min_child_samples": 34,
+    "subsample": 0.6011116074816736,
+    "colsample_bytree": 0.8471909000956831,
+    "reg_alpha": 0.06503713350905774,
+    "reg_lambda": 0.047267555587476924
+  },
+  "train_time_sec": 3.7,
+  "val_roc_auc": 0.842645,
+  "val_pr_auc": 0.360205,
+  "val_brier_uncal": 0.169239,
+  "val_log_loss_uncal": 0.495653,
+  "val_metrics_at_0_50": {
+    "threshold": 0.5,
+    "roc_auc": 0.842645,
+    "pr_auc": 0.360205,
+    "brier": 0.169239,
+    "log_loss": 0.495653,
+    "f1": 0.352012,
+    "recall": 0.822695,
+    "specificity": 0.71677,
+    "precision": 0.223908,
+    "accuracy": 0.726341,
+    "tn": 29508,
+    "fp": 11660,
+    "fn": 725,
+    "tp": 3364
+  },
+  "feature_set": "no_bmi_30",
+  "n_features": 30
+}
