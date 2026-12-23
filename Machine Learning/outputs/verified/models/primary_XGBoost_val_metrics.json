@@ -1,0 +1,40 @@
+{
+  "model_name": "XGBoost",
+  "strategy": "class_weight",
+  "params": {
+    "n_estimators": 500,
+    "max_depth": 3,
+    "learning_rate": 0.01644964889854024,
+    "subsample": 0.6919423714486171,
+    "colsample_bytree": 0.6634988977269924,
+    "min_child_weight": 10,
+    "gamma": 2.9528254352122607,
+    "reg_alpha": 0.08636685206092883,
+    "reg_lambda": 0.11353002742024942
+  },
+  "train_time_sec": 5.27,
+  "val_roc_auc": 0.837806,
+  "val_pr_auc": 0.342902,
+  "val_brier_uncal": 0.170267,
+  "val_log_loss_uncal": 0.50116,
+  "val_metrics_at_0_50": {
+    "threshold": 0.5,
+    "roc_auc": 0.837806,
+    "pr_auc": 0.342902,
+    "brier": 0.170267,
+    "log_loss": 0.50116,
+    "f1": 0.336387,
+    "recall": 0.800682,
+    "specificity": 0.72307,
+    "precision": 0.21292,
+    "accuracy": 0.72971,
+    "tn": 31716,
+    "fp": 12147,
+    "fn": 818,
+    "tp": 3286
+  },
+  "feature_set": "no_bmi_30",
+  "n_features": 30,
+  "optuna_best_cv_roc_auc": 0.843584,
+  "optuna_trials_completed": 25
+}

@@ -1,6 +1,3 @@
-model_name,optuna_trials_completed,cw_cv_roc_auc,cw_cv_roc_auc_std,cw_cv_pr_auc,smote_cv_roc_auc,smote_cv_roc_auc_std,smote_cv_pr_auc,diff_smote_minus_cw_roc_auc,chosen_strategy,note
-Logistic_Regression,12,0.842824,0.00048,0.351165,0.841461,0.000508,0.349556,-0.001363,class_weight,
-LightGBM,25,0.842814,0.000715,0.352407,0.830302,0.000871,0.314584,-0.012512,class_weight,
-XGBoost,25,0.843584,0.000926,0.354354,0.832907,0.001571,0.327304,-0.010677,class_weight,
-Random_Forest,20,0.839692,0.001825,0.344474,0.833801,0.001897,0.326516,-0.005891,class_weight,
-MLP,15,0.843298,0.000755,0.351035,0.781017,0.006402,0.265204,-0.062281,class_weight,MLP has no class_weight in sklearn; compares unweighted vs SMOTE-in-fold
+version https://git-lfs.github.com/spec/v1
+oid sha256:7614f1b8d70902bd3231092f470f80de91a26493a72dad61330a0d292c5fb4b3
+size 720

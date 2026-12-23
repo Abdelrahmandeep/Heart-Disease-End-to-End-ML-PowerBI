@@ -1,0 +1,36 @@
+{
+  "model_name": "Random_Forest",
+  "strategy": "class_weight",
+  "params": {
+    "n_estimators": 200,
+    "max_depth": 10,
+    "min_samples_split": 10,
+    "min_samples_leaf": 14,
+    "max_features": "log2"
+  },
+  "train_time_sec": 11.75,
+  "val_roc_auc": 0.834851,
+  "val_pr_auc": 0.338125,
+  "val_brier_uncal": 0.165573,
+  "val_log_loss_uncal": 0.490426,
+  "val_metrics_at_0_50": {
+    "threshold": 0.5,
+    "roc_auc": 0.834851,
+    "pr_auc": 0.338125,
+    "brier": 0.165573,
+    "log_loss": 0.490426,
+    "f1": 0.335226,
+    "recall": 0.791179,
+    "specificity": 0.725942,
+    "precision": 0.212667,
+    "accuracy": 0.731524,
+    "tn": 31842,
+    "fp": 12021,
+    "fn": 857,
+    "tp": 3247
+  },
+  "feature_set": "no_bmi_30",
+  "n_features": 30,
+  "optuna_best_cv_roc_auc": 0.839692,
+  "optuna_trials_completed": 20
+}

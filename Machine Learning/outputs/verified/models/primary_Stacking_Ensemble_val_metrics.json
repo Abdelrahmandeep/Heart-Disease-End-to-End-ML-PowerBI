@@ -1,0 +1,77 @@
+{
+  "model_name": "Stacking_Ensemble",
+  "strategy": "class_weight",
+  "params": {
+    "meta_learner": "LogisticRegression(class_weight='balanced')",
+    "cv_folds": 3
+  },
+  "train_time_sec": 68.17,
+  "val_roc_auc": 0.838834,
+  "val_pr_auc": 0.344812,
+  "val_brier_uncal": 0.169977,
+  "val_log_loss_uncal": 0.504985,
+  "val_metrics_at_0_50": {
+    "threshold": 0.5,
+    "roc_auc": 0.838834,
+    "pr_auc": 0.344812,
+    "brier": 0.169977,
+    "log_loss": 0.504985,
+    "f1": 0.339017,
+    "recall": 0.794591,
+    "specificity": 0.729316,
+    "precision": 0.215475,
+    "accuracy": 0.734901,
+    "tn": 31990,
+    "fp": 11873,
+    "fn": 843,
+    "tp": 3261
+  },
+  "feature_set": "no_bmi_30",
+  "n_features": 30,
+  "stacking_base_specs": {
+    "Logistic_Regression": {
+      "params": {
+        "C": 0.032336698580784966,
+        "max_iter": 1000
+      },
+      "strategy": "class_weight"
+    },
+    "LightGBM": {
+      "params": {
+        "n_estimators": 600,
+        "num_leaves": 15,
+        "learning_rate": 0.013697411322973887,
+        "min_child_samples": 34,
+        "subsample": 0.6011116074816736,
+        "colsample_bytree": 0.8471909000956831,
+        "reg_alpha": 0.06503713350905774,
+        "reg_lambda": 0.047267555587476924
+      },
+      "strategy": "class_weight"
+    },
+    "XGBoost": {
+      "params": {
+        "n_estimators": 500,
+        "max_depth": 3,
+        "learning_rate": 0.01644964889854024,
+        "subsample": 0.6919423714486171,
+        "colsample_bytree": 0.6634988977269924,
+        "min_child_weight": 10,
+        "gamma": 2.9528254352122607,
+        "reg_alpha": 0.08636685206092883,
+        "reg_lambda": 0.11353002742024942
+      },
+      "strategy": "class_weight"
+    },
+    "Random_Forest": {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 10,
+        "min_samples_split": 10,
+        "min_samples_leaf": 14,
+        "max_features": "log2"
+      },
+      "strategy": "class_weight"
+    }
+  }
+}

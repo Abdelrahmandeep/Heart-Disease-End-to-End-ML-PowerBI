@@ -1,6 +1,3 @@
-cluster_id,label,test_n,test_share,test_mean_calibrated_prob,test_observed_hd_rate,test_mean_risk_score
-4,Low Risk,11754,0.2597,0.0074,0.0083,1.13
-2,Average Risk C,13156,0.2907,0.0885,0.0895,2.423
-3,Average Risk B,8357,0.1847,0.0807,0.0803,3.275
-0,Average Risk A,5545,0.1225,0.0525,0.0536,3.608
-1,High Risk,6443,0.1424,0.2926,0.2865,5.592
+version https://git-lfs.github.com/spec/v1
+oid sha256:fd3c3ba87b942187607c6146d641ae94540580b39eef665b0875396fb9a899e6
+size 345
