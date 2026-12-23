@@ -1,2 +1,3 @@
-model_name,val_roc_auc,val_pr_auc,val_brier_uncal,calibration,youden_tau
-LightGBM,0.842645,0.360205,0.169239,isotonic,0.074766
+version https://git-lfs.github.com/spec/v1
+oid sha256:9ca686155fa658e87098171e5d1f8cb0caf57db730ee159e8b5e7b5f942d6974
+size 129

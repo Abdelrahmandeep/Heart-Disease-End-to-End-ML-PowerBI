@@ -1,3 +1,3 @@
-feature_set,n_features,cv_roc_auc_mean,cv_roc_auc_std,cv_pr_auc_mean,val_roc_auc,val_pr_auc,val_brier
-with_bmi_34,34,0.843675,0.001208,0.351327,0.839176,0.346984,0.167673
-no_bmi_30,30,0.843625,0.001324,0.350068,0.838862,0.346472,0.168296
+version https://git-lfs.github.com/spec/v1
+oid sha256:e656b6cffe4d0b8b34d66c8c063c2c51c77cf0c846c5f1237538767469065fcc
+size 241
