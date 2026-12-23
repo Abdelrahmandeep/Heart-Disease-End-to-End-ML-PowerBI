@@ -27,8 +27,8 @@ services:
   # ── FastAPI Backend ────────────────────────────────────────
   backend:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: backend/Dockerfile
     container_name: heart_disease_api
     restart: unless-stopped
     ports:
@@ -41,12 +41,13 @@ services:
       SECRET_KEY: ${SECRET_KEY:-change-me-in-production-please}
       DEBUG: "false"
       CORS_ORIGINS: '["http://localhost:3000","https://localhost:3000"]'
-      MODEL_PATH: /app/ml/best_model_v2.pkl
-      SCALER_PATH: /app/ml/scaler.pkl
-      FEATURE_NAMES_PATH: /app/ml/feature_names.pkl
+      MODEL_PATH: /app/app/ml/winning_model.pkl
+      SCALER_PATH: /app/app/ml/scaler.pkl
+      FEATURE_NAMES_PATH: /app/app/ml/feature_names.pkl
     volumes:
       - ./backend:/app
-      - ./Machine Learning/outputs/v2:/app/ml/external:ro
+      - ./features.py:/app/shared/features.py:ro
+      - ./Machine Learning/outputs/verified:/app/ml/verified:ro
 
   # ── Next.js Frontend ──────────────────────────────────────
   frontend:

@@ -93,7 +93,7 @@ class PredictionResult(BaseModel):
         ..., description="POSITIVE or NEGATIVE"
     )
     threshold_used: float = Field(
-        default=0.4922, description="Youden's J optimal threshold"
+        default=0.5, description="Validation-selected Youden's J threshold from winning_config.json"
     )
 
     # Risk assessment

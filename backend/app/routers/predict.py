@@ -114,7 +114,7 @@ async def get_prediction_detail(
         "probability": prediction.probability,
         "prediction": prediction.prediction,
         "diagnosis": "POSITIVE" if prediction.prediction == 1 else "NEGATIVE",
-        "threshold_used": 0.4922,
+        "threshold_used": round(ml_service.threshold, 4),
         "risk_score": prediction.risk_score or 0,
         "risk_tier": prediction.risk_tier or "Unknown",
         "patient_segment": prediction.patient_segment or 0,

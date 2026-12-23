@@ -1,0 +1,52 @@
+{
+  "signature": "a7f8d2464192a5922464cb4c86aa877dd6c82e8f324f68b3df4a5ae9a2c9c640",
+  "details": {
+    "features_py_sha256": "1149b5249c131699ba41160ca828fc19e3cdb229a6800afb5c52325c0f56c241",
+    "notebook_method_sha256": "02518c88eeaf5974a03a27fe963faeb05b05476d124142956797189fc36a4a1f",
+    "csv_size_bytes": 25189554,
+    "seed": 42,
+    "quick": false,
+    "modes": [
+      "primary",
+      "sensitivity"
+    ],
+    "split_method": "fast_stratified_group_folds_v1",
+    "split_n_folds": 20,
+    "train_folds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "val_folds": [
+      14,
+      15,
+      16
+    ],
+    "test_folds": [
+      17,
+      18,
+      19
+    ],
+    "parsimony_tol": 0.002,
+    "trial_budget": {
+      "Logistic_Regression": 12,
+      "Random_Forest": 20,
+      "XGBoost": 25,
+      "LightGBM": 25,
+      "MLP": 15
+    },
+    "cv_folds": 3,
+    "tune_max_rows": 50000
+  }
+}

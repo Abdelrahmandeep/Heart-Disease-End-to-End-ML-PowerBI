@@ -1,0 +1,44 @@
+{
+  "seed": 42,
+  "method": "20-fold fast_stratified_group_folds (14 train / 3 val / 3 test)",
+  "group_definition": "All 17 raw predictor columns",
+  "n_total": 319795,
+  "n_total_unique_groups": 300581,
+  "full_positive_rate": 0.085595,
+  "max_pairwise_pos_rate_diff": 5.2e-05,
+  "assertions_passed": {
+    "zero_row_overlap": true,
+    "zero_group_overlap": true,
+    "size_within_tolerance": true,
+    "pos_rate_within_tolerance": true
+  },
+  "splits": {
+    "train": {
+      "n_rows": 223861,
+      "fraction": 0.700014,
+      "n_unique_groups": 210407,
+      "n_positive": 19165,
+      "n_negative": 204696,
+      "positive_rate": 0.085611,
+      "positive_rate_diff_vs_full": 1.6e-05
+    },
+    "val": {
+      "n_rows": 47967,
+      "fraction": 0.149993,
+      "n_unique_groups": 45087,
+      "n_positive": 4104,
+      "n_negative": 43863,
+      "positive_rate": 0.085559,
+      "positive_rate_diff_vs_full": -3.7e-05
+    },
+    "test": {
+      "n_rows": 47967,
+      "fraction": 0.149993,
+      "n_unique_groups": 45087,
+      "n_positive": 4104,
+      "n_negative": 43863,
+      "positive_rate": 0.085559,
+      "positive_rate_diff_vs_full": -3.7e-05
+    }
+  }
+}

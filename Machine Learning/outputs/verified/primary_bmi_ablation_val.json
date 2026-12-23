@@ -1,0 +1,30 @@
+{
+  "mode": "primary",
+  "evaluated_on": "train CV + validation ONLY",
+  "val_roc_auc_diff_34_minus_30": 0.000314,
+  "chosen_feature_set": "no_bmi_30",
+  "chosen_n_features": 30,
+  "decision_reason": "Diff +0.00031 < 0.002; parsimony selects simpler 30-feature set.",
+  "results": [
+    {
+      "feature_set": "with_bmi_34",
+      "n_features": 34,
+      "cv_roc_auc_mean": 0.843675,
+      "cv_roc_auc_std": 0.001208,
+      "cv_pr_auc_mean": 0.351327,
+      "val_roc_auc": 0.839176,
+      "val_pr_auc": 0.346984,
+      "val_brier": 0.167673
+    },
+    {
+      "feature_set": "no_bmi_30",
+      "n_features": 30,
+      "cv_roc_auc_mean": 0.843625,
+      "cv_roc_auc_std": 0.001324,
+      "cv_pr_auc_mean": 0.350068,
+      "val_roc_auc": 0.838862,
+      "val_pr_auc": 0.346472,
+      "val_brier": 0.168296
+    }
+  ]
+}

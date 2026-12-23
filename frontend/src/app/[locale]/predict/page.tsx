@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { predictAPI } from "@/lib/api";
-import { getRiskColor, getRiskBgColor } from "@/lib/utils";
+import { getRiskColor, getRiskBgColor, getSegmentTextColor } from "@/lib/utils";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, Cell, ReferenceLine,
@@ -354,11 +354,15 @@ export default function PredictPage() {
               </div>
               <div className="glass-card p-4 text-center">
                 <p className="text-xs text-text-muted">{tR("segment")}</p>
-                <p className="text-lg font-bold text-accent">{result.patient_segment_label}</p>
+                <p className={`text-lg font-bold ${getSegmentTextColor(result.patient_segment_label)}`}>
+                  {result.patient_segment_label}
+                </p>
               </div>
               <div className="glass-card p-4 text-center">
                 <p className="text-xs text-text-muted">Threshold</p>
-                <p className="text-lg font-bold text-text-primary">49.22%</p>
+                <p className="text-lg font-bold text-text-primary">
+                  {(result.threshold_used * 100).toFixed(2)}%
+                </p>
               </div>
             </div>
 

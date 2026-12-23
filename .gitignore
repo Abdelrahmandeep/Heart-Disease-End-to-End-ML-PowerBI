@@ -34,3 +34,8 @@ desktop.ini
 *.tmp
 *_temp.*
 ~$*
+
+
+.env
+Machine Learning/outputs/verified/models/
+Machine Learning/outputs/verified/optuna/

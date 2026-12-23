@@ -1,0 +1,209 @@
+{
+  "mode": "primary",
+  "quick_mode": false,
+  "seed": 42,
+  "timestamp": "2026-12-23T17:36:41",
+  "winning_model_name": "LightGBM",
+  "winning_strategy": "class_weight",
+  "winning_hyperparameters": {
+    "n_estimators": 600,
+    "num_leaves": 15,
+    "learning_rate": 0.013697411322973887,
+    "min_child_samples": 34,
+    "subsample": 0.6011116074816736,
+    "colsample_bytree": 0.8471909000956831,
+    "reg_alpha": 0.06503713350905774,
+    "reg_lambda": 0.047267555587476924
+  },
+  "is_raw_baseline": false,
+  "feature_set_name": "no_bmi_30",
+  "feature_cols": [
+    "Smoking",
+    "AlcoholDrinking",
+    "Stroke",
+    "PhysicalHealth",
+    "MentalHealth",
+    "DiffWalking",
+    "Sex",
+    "PhysicalActivity",
+    "GenHealth",
+    "SleepTime",
+    "Asthma",
+    "KidneyDisease",
+    "SkinCancer",
+    "Age_Numeric",
+    "Age_Group",
+    "Diabetic_Binary",
+    "Comorbidity_Count",
+    "Comorbidity_Level",
+    "Lifestyle_Score",
+    "Lifestyle_Category",
+    "Health_Score",
+    "Sleep_Quality",
+    "Race_Asian",
+    "Race_Black",
+    "Race_Hispanic",
+    "Race_Other",
+    "Race_White",
+    "Smoke_Diabetes",
+    "Comorbidity_Age",
+    "Stroke_Kidney"
+  ],
+  "num_cols": [
+    "Age_Numeric",
+    "PhysicalHealth",
+    "MentalHealth",
+    "SleepTime",
+    "Lifestyle_Score",
+    "Health_Score",
+    "Comorbidity_Count",
+    "Comorbidity_Age"
+  ],
+  "bmi_ablation": {
+    "mode": "primary",
+    "evaluated_on": "train CV + validation ONLY",
+    "val_roc_auc_diff_34_minus_30": 0.000314,
+    "chosen_feature_set": "no_bmi_30",
+    "chosen_n_features": 30,
+    "decision_reason": "Diff +0.00031 < 0.002; parsimony selects simpler 30-feature set.",
+    "results": [
+      {
+        "feature_set": "with_bmi_34",
+        "n_features": 34,
+        "cv_roc_auc_mean": 0.843675,
+        "cv_roc_auc_std": 0.001208,
+        "cv_pr_auc_mean": 0.351327,
+        "val_roc_auc": 0.839176,
+        "val_pr_auc": 0.346984,
+        "val_brier": 0.167673
+      },
+      {
+        "feature_set": "no_bmi_30",
+        "n_features": 30,
+        "cv_roc_auc_mean": 0.843625,
+        "cv_roc_auc_std": 0.001324,
+        "cv_pr_auc_mean": 0.350068,
+        "val_roc_auc": 0.838862,
+        "val_pr_auc": 0.346472,
+        "val_brier": 0.168296
+      }
+    ]
+  },
+  "split_summary": {
+    "seed": 42,
+    "method": "20-fold fast_stratified_group_folds (14 train / 3 val / 3 test)",
+    "group_definition": "All 17 raw predictor columns",
+    "n_total": 319795,
+    "n_total_unique_groups": 300581,
+    "full_positive_rate": 0.085595,
+    "max_pairwise_pos_rate_diff": 5.2e-05,
+    "assertions_passed": {
+      "zero_row_overlap": true,
+      "zero_group_overlap": true,
+      "size_within_tolerance": true,
+      "pos_rate_within_tolerance": true
+    },
+    "splits": {
+      "train": {
+        "n_rows": 223861,
+        "fraction": 0.700014,
+        "n_unique_groups": 210407,
+        "n_positive": 19165,
+        "n_negative": 204696,
+        "positive_rate": 0.085611,
+        "positive_rate_diff_vs_full": 1.6e-05
+      },
+      "val": {
+        "n_rows": 47967,
+        "fraction": 0.149993,
+        "n_unique_groups": 45087,
+        "n_positive": 4104,
+        "n_negative": 43863,
+        "positive_rate": 0.085559,
+        "positive_rate_diff_vs_full": -3.7e-05
+      },
+      "test": {
+        "n_rows": 47967,
+        "fraction": 0.149993,
+        "n_unique_groups": 45087,
+        "n_positive": 4104,
+        "n_negative": 43863,
+        "positive_rate": 0.085559,
+        "positive_rate_diff_vs_full": -3.7e-05
+      }
+    }
+  },
+  "selection_rule": {
+    "primary_metric": "val_roc_auc",
+    "secondary_metric": "val_pr_auc",
+    "parsimony_tolerance": 0.002,
+    "simplicity_rank": {
+      "LR_Raw_Baseline": 1,
+      "Logistic_Regression": 2,
+      "LightGBM": 3,
+      "XGBoost": 4,
+      "Random_Forest": 5,
+      "MLP": 6,
+      "Stacking_Ensemble": 7
+    },
+    "reason": "Max val ROC-AUC=0.83924; within 0.002: ['LightGBM', 'XGBoost', 'MLP', 'Stacking_Ensemble']. Selected simplest: LightGBM (rank 3, val ROC-AUC=0.83924, val PR-AUC=0.34552)."
+  },
+  "calibration": {
+    "best_calibration_method": "isotonic",
+    "selection_metric": "val_oof_brier (5-fold fast group-aware OOF on val only)",
+    "candidates": {
+      "none": {
+        "val_oof_brier": 0.170032,
+        "val_oof_log_loss": 0.497189
+      },
+      "sigmoid": {
+        "val_oof_brier": 0.066128,
+        "val_oof_log_loss": 0.228394
+      },
+      "isotonic": {
+        "val_oof_brier": 0.065754,
+        "val_oof_log_loss": 0.227564
+      }
+    }
+  },
+  "threshold_selection": {
+    "threshold": 0.09331,
+    "youden_j": 0.528564,
+    "val_sensitivity_tpr": 0.813109,
+    "val_specificity_tnr": 0.715455,
+    "val_fpr": 0.284545
+  },
+  "val_metrics_oof_at_0_50": {
+    "threshold": 0.5,
+    "roc_auc": 0.837514,
+    "pr_auc": 0.338507,
+    "brier": 0.065754,
+    "log_loss": 0.227564,
+    "f1": 0.14298,
+    "recall": 0.08114,
+    "specificity": 0.994962,
+    "precision": 0.601083,
+    "accuracy": 0.916776,
+    "tn": 43642,
+    "fp": 221,
+    "fn": 3771,
+    "tp": 333
+  },
+  "val_metrics_oof_at_youden": {
+    "threshold": 0.09331,
+    "roc_auc": 0.837514,
+    "pr_auc": 0.338507,
+    "brier": 0.065754,
+    "log_loss": 0.227564,
+    "f1": 0.335135,
+    "recall": 0.808236,
+    "specificity": 0.717894,
+    "precision": 0.211395,
+    "accuracy": 0.725624,
+    "tn": 31489,
+    "fp": 12374,
+    "fn": 787,
+    "tp": 3317
+  },
+  "test_set_status": "LOCKED (not evaluated yet)"
+}

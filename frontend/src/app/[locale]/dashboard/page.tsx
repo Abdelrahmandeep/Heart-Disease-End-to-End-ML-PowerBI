@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { analyticsAPI } from "@/lib/api";
-import { formatNumber, getRiskColor } from "@/lib/utils";
+import { formatNumber, getSegmentHexColor } from "@/lib/utils";
 import {
   PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid,
   Tooltip, ResponsiveContainer, AreaChart, Area, RadarChart,
@@ -12,7 +12,6 @@ import {
 } from "recharts";
 
 const COLORS = ["#E74C3C", "#3498DB", "#27AE60", "#F39C12", "#8E44AD", "#1ABC9C"];
-const SEGMENT_COLORS = ["#F39C12", "#3498DB", "#E67E22", "#E74C3C", "#27AE60"];
 
 // ── KPI Card ───────────────────────────────────────────────
 function KPICard({
@@ -99,13 +98,7 @@ export default function DashboardPage() {
     average_bmi: 28.3,
   };
 
-  const demoSegments = segments.length > 0 ? segments : [
-    { segment_label: "Very Low Risk", patient_count: 81424, percentage: 25.5, avg_ml_probability: 0.0686 },
-    { segment_label: "Low Risk", patient_count: 96021, percentage: 30.0, avg_ml_probability: 0.3902 },
-    { segment_label: "Moderate Risk", patient_count: 57675, percentage: 18.0, avg_ml_probability: 0.3619 },
-    { segment_label: "High Risk", patient_count: 37940, percentage: 11.9, avg_ml_probability: 0.3207 },
-    { segment_label: "Very High Risk", patient_count: 46735, percentage: 14.6, avg_ml_probability: 0.7621 },
-  ];
+  const demoSegments = segments.length > 0 ? segments : [];
 
   const demoRiskDist = riskDist.length > 0 ? riskDist : [
     { risk_tier: "Low", count: 128000, percentage: 40.0 },
@@ -121,16 +114,14 @@ export default function DashboardPage() {
     { age_group: "Elderly", hd_percentage: 22.8, total_count: 54795 },
   ];
 
-  const demoFeatures = features.length > 0 ? features : [
-    { feature: "Age", importance: 0.184 },
-    { feature: "Stroke", importance: 0.120 },
-    { feature: "Diabetes", importance: 0.098 },
-    { feature: "DiffWalking", importance: 0.087 },
-    { feature: "BMI", importance: 0.075 },
-    { feature: "GenHealth", importance: 0.069 },
-    { feature: "Sex", importance: 0.062 },
-    { feature: "PhysicalHealth", importance: 0.054 },
-  ];
+  const demoFeatures = features.length > 0 ? features : [];
+
+  const perfMetrics = modelPerf && modelPerf.status === "verified" ? [
+    { label: "ROC-AUC", value: Number(modelPerf.roc_auc).toFixed(4), color: "text-accent" },
+    { label: "PR-AUC", value: Number(modelPerf.pr_auc).toFixed(4), color: "text-warning" },
+    { label: "Recall", value: `${(Number(modelPerf.recall) * 100).toFixed(2)}%`, color: "text-success" },
+    { label: "Brier Score", value: Number(modelPerf.brier).toFixed(4), color: "text-critical" },
+  ] : [];
 
   const demoTrends = trends.length > 0 ? trends : [
     { year: 2018, hd_percentage: 8.2 },
@@ -188,17 +179,25 @@ export default function DashboardPage() {
         {/* Patient Segments Bar */}
         <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="glass-card p-6">
           <h3 className="text-lg font-semibold text-text-primary mb-4">{t("segments")}</h3>
-          <ResponsiveContainer width="100%" height={280}>
-            <BarChart data={demoSegments}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-              <XAxis dataKey="segment_label" stroke="#718096" fontSize={10} angle={-20} textAnchor="end" height={60} />
-              <YAxis stroke="#718096" fontSize={11} />
-              <Tooltip {...tooltipStyle} />
-              <Bar dataKey="patient_count" radius={[4, 4, 0, 0]}>
-                {demoSegments.map((_, i) => <Cell key={i} fill={SEGMENT_COLORS[i]} />)}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
+          {demoSegments.length > 0 ? (
+            <ResponsiveContainer width="100%" height={280}>
+              <BarChart data={demoSegments}>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                <XAxis dataKey="segment_label" stroke="#718096" fontSize={10} angle={-20} textAnchor="end" height={60} />
+                <YAxis stroke="#718096" fontSize={11} />
+                <Tooltip {...tooltipStyle} />
+                <Bar dataKey="patient_count" radius={[4, 4, 0, 0]}>
+                  {demoSegments.map((seg, i) => (
+                    <Cell key={i} fill={getSegmentHexColor(String(seg.segment_label ?? ""))} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          ) : (
+            <p className="text-sm text-text-muted py-16 text-center">
+              Patient segment distribution will appear here when the backend API is connected.
+            </p>
+          )}
         </motion.div>
 
         {/* Age Analysis */}
@@ -238,36 +237,48 @@ export default function DashboardPage() {
         {/* Feature Importance */}
         <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="glass-card p-6 md:col-span-2">
           <h3 className="text-lg font-semibold text-text-primary mb-4">{t("featureImportance")}</h3>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={demoFeatures} layout="vertical" margin={{ left: 80 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-              <XAxis type="number" stroke="#718096" fontSize={11} />
-              <YAxis type="category" dataKey="feature" stroke="#718096" fontSize={12} />
-              <Tooltip {...tooltipStyle} />
-              <Bar dataKey="importance" fill="#3498DB" radius={[0, 4, 4, 0]}>
-                {demoFeatures.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
+          {demoFeatures.length > 0 ? (
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={demoFeatures} layout="vertical" margin={{ left: 110 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                <XAxis type="number" stroke="#718096" fontSize={11} />
+                <YAxis type="category" dataKey="feature" stroke="#718096" fontSize={12} />
+                <Tooltip {...tooltipStyle} />
+                <Bar dataKey="importance" fill="#3498DB" radius={[0, 4, 4, 0]}>
+                  {demoFeatures.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          ) : (
+            <p className="text-sm text-text-muted py-8 text-center">
+              Verified SHAP feature importance will appear here after syncing final_verified_metrics.json and feature_importance_final.csv from the notebooks.
+            </p>
+          )}
         </motion.div>
       </div>
 
       {/* Model Performance */}
       <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="glass-card p-8 mt-6">
         <h3 className="text-lg font-semibold text-text-primary mb-6">{t("modelPerformance")}</h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            { label: "ROC-AUC", value: "0.8404", color: "text-accent" },
-            { label: "PR-AUC", value: "0.3525", color: "text-warning" },
-            { label: "Recall", value: "80.57%", color: "text-success" },
-            { label: "F1-Score", value: "0.3394", color: "text-critical" },
-          ].map((metric) => (
-            <div key={metric.label} className="text-center p-4 rounded-xl bg-white/5">
-              <p className={`text-2xl font-bold ${metric.color}`}>{metric.value}</p>
-              <p className="text-xs text-text-muted mt-1">{metric.label}</p>
+        {perfMetrics.length > 0 ? (
+          <>
+            <p className="text-xs text-text-muted mb-4">
+              {String(modelPerf?.model_name ?? "")} · Threshold: {(Number(modelPerf?.threshold ?? 0.5) * 100).toFixed(2)}%
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {perfMetrics.map((metric) => (
+                <div key={metric.label} className="text-center p-4 rounded-xl bg-white/5">
+                  <p className={`text-2xl font-bold ${metric.color}`}>{metric.value}</p>
+                  <p className="text-xs text-text-muted mt-1">{metric.label}</p>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </>
+        ) : (
+          <p className="text-sm text-text-muted text-center py-6">
+            Pending verified final test evaluation (run heart_disease_project.ipynb with RUN_FINAL_TEST = True and SYNC_TO_BACKEND = True).
+          </p>
+        )}
       </motion.div>
     </div>
   );

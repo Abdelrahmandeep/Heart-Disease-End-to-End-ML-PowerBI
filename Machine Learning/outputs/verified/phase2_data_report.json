@@ -1,0 +1,270 @@
+{
+  "seed": 42,
+  "csv_path": "C:\\Users\\hp\\OneDrive\\Desktop\\Heart re\\Machine Learning\\data\\heart_2020_cleaned.csv",
+  "duplicate_audit": {
+    "raw_all_18_cols": {
+      "n_rows_total": 319795,
+      "n_positive": 27373,
+      "n_negative": 292422,
+      "positive_rate": 0.085595,
+      "imbalance_ratio_neg_to_pos": 10.6829,
+      "n_exact_dup_rows_extra": 18078,
+      "n_rows_involved_in_exact_dups": 29930,
+      "exact_dup_extra_positive_rate": 0.006195,
+      "n_unique_exact_18col_profiles": 301717
+    },
+    "deduped_sensitivity_18_cols": {
+      "n_rows_total": 301717,
+      "n_positive": 27261,
+      "n_negative": 274456,
+      "positive_rate": 0.090353,
+      "imbalance_ratio_neg_to_pos": 10.0677
+    },
+    "predictor_groups_17_cols": {
+      "n_unique_17col_profiles": 300581,
+      "n_dup_17col_rows_extra": 19214,
+      "n_conflicting_label_groups": 1136,
+      "n_rows_in_conflicting_groups": 3178,
+      "primary_singleton_groups": 288069,
+      "primary_multi_row_groups": 12512,
+      "primary_max_group_size": 17,
+      "sensitivity_singleton_groups": 299445,
+      "sensitivity_multi_row_groups": 1136,
+      "sensitivity_max_group_size": 2
+    }
+  },
+  "feature_counts": {
+    "model_34": 34,
+    "model_no_bmi_30": 30,
+    "raw_lr_baseline": 23,
+    "bmi_ablation_cols": [
+      "BMI",
+      "BMI_Category",
+      "BMI_Risk",
+      "Age_BMI_Interaction"
+    ],
+    "kmeans_cluster_cols": [
+      "BMI",
+      "Age_Numeric",
+      "Risk_Score",
+      "Comorbidity_Count",
+      "Lifestyle_Score",
+      "Health_Score"
+    ]
+  },
+  "risk_score_option": "C (display, BI, and K-Means segmentation only)",
+  "modes": {
+    "primary": {
+      "n_rows": 319795,
+      "unique_groups": 300581,
+      "range_summary": {
+        "BMI": {
+          "min": 12.02,
+          "median": 27.34,
+          "mean": 28.3254,
+          "std": 6.3561,
+          "max": 94.85
+        },
+        "Age_Numeric": {
+          "min": 21.0,
+          "median": 57.0,
+          "mean": 54.5068,
+          "std": 17.9455,
+          "max": 82.0
+        },
+        "PhysicalHealth": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 3.3717,
+          "std": 7.9509,
+          "max": 30.0
+        },
+        "MentalHealth": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 3.8984,
+          "std": 7.9552,
+          "max": 30.0
+        },
+        "SleepTime": {
+          "min": 1.0,
+          "median": 7.0,
+          "mean": 7.0971,
+          "std": 1.436,
+          "max": 24.0
+        },
+        "Comorbidity_Count": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.5763,
+          "std": 0.8475,
+          "max": 6.0
+        },
+        "Lifestyle_Score": {
+          "min": 0.0,
+          "median": 75.0,
+          "mean": 72.1736,
+          "std": 24.3249,
+          "max": 100.0
+        },
+        "Health_Score": {
+          "min": 4.0,
+          "median": 21.3,
+          "mean": 19.6531,
+          "std": 4.8824,
+          "max": 26.0
+        },
+        "Risk_Score": {
+          "min": 0.07,
+          "median": 2.56,
+          "mean": 2.7905,
+          "std": 1.6937,
+          "max": 10.0
+        }
+      },
+      "age_group_counts": {
+        "Senior (55-69)": 97594,
+        "Middle (35-54)": 88729,
+        "Elderly (70+)": 76700,
+        "Young (18-34)": 56772
+      },
+      "bmi_category_counts": {
+        "Overweight": 114512,
+        "Normal Weight": 97331,
+        "Obese Class I": 61345,
+        "Obese Class II": 25112,
+        "Obese Class III": 16385,
+        "Underweight": 5110
+      },
+      "comorbidity_level_counts": {
+        "None": 192255,
+        "Low": 86162,
+        "Moderate": 29171,
+        "High": 12207
+      },
+      "risk_tier_display_counts": {
+        "Low": 155815,
+        "Medium": 128956,
+        "High": 31458,
+        "Critical": 3566
+      },
+      "lifestyle_category_counts": {
+        "Good": 117833,
+        "Excellent": 108486,
+        "Fair": 70921,
+        "Poor": 22555
+      },
+      "sleep_quality_counts": {
+        "Optimal": 211394,
+        "Short": 96986,
+        "Excessive": 11415
+      }
+    },
+    "sensitivity": {
+      "n_rows": 301717,
+      "unique_groups": 300581,
+      "range_summary": {
+        "BMI": {
+          "min": 12.02,
+          "median": 27.41,
+          "mean": 28.442,
+          "std": 6.4681,
+          "max": 94.85
+        },
+        "Age_Numeric": {
+          "min": 21.0,
+          "median": 57.0,
+          "mean": 54.4808,
+          "std": 18.0442,
+          "max": 82.0
+        },
+        "PhysicalHealth": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 3.5723,
+          "std": 8.1407,
+          "max": 30.0
+        },
+        "MentalHealth": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 4.1215,
+          "std": 8.1283,
+          "max": 30.0
+        },
+        "SleepTime": {
+          "min": 1.0,
+          "median": 7.0,
+          "mean": 7.0846,
+          "std": 1.4671,
+          "max": 24.0
+        },
+        "Comorbidity_Count": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.6075,
+          "std": 0.8607,
+          "max": 6.0
+        },
+        "Lifestyle_Score": {
+          "min": 0.0,
+          "median": 75.0,
+          "mean": 71.1921,
+          "std": 24.3549,
+          "max": 100.0
+        },
+        "Health_Score": {
+          "min": 4.0,
+          "median": 20.8,
+          "mean": 19.4451,
+          "std": 4.9084,
+          "max": 26.0
+        },
+        "Risk_Score": {
+          "min": 0.07,
+          "median": 2.65,
+          "mean": 2.8551,
+          "std": 1.7056,
+          "max": 10.0
+        }
+      },
+      "age_group_counts": {
+        "Senior (55-69)": 90499,
+        "Middle (35-54)": 83617,
+        "Elderly (70+)": 73338,
+        "Young (18-34)": 54263
+      },
+      "bmi_category_counts": {
+        "Overweight": 105432,
+        "Normal Weight": 90858,
+        "Obese Class I": 59157,
+        "Obese Class II": 24832,
+        "Obese Class III": 16355,
+        "Underweight": 5083
+      },
+      "comorbidity_level_counts": {
+        "None": 175173,
+        "Low": 85197,
+        "Moderate": 29140,
+        "High": 12207
+      },
+      "risk_tier_display_counts": {
+        "Low": 141834,
+        "Medium": 124940,
+        "High": 31378,
+        "Critical": 3565
+      },
+      "lifestyle_category_counts": {
+        "Good": 112578,
+        "Excellent": 96669,
+        "Fair": 69985,
+        "Poor": 22485
+      },
+      "sleep_quality_counts": {
+        "Optimal": 195500,
+        "Short": 94817,
+        "Excessive": 11400
+      }
+    }
+  }
+}

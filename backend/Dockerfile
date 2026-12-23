@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+FROM python:3.12-slim
 
 WORKDIR /app
 
@@ -8,15 +8,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python dependencies
-COPY requirements.txt .
+# Install Python dependencies (aligned with Machine Learning/requirements.txt)
+COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application code
-COPY . .
+# Copy backend code and the single root features.py (no file duplication)
+COPY backend/ .
+COPY features.py /app/shared/features.py
+ENV PYTHONPATH=/app:/app/shared
 
-# Create ml directory if it doesn't exist
-RUN mkdir -p /app/ml
+# Ensure model artifact directory exists
+RUN mkdir -p /app/app/ml
 
 EXPOSE 8000
 
