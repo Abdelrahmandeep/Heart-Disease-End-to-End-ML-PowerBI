@@ -1,0 +1,2 @@
+model_name,selected,threshold,roc_auc,pr_auc,brier,log_loss,f1,recall,specificity,precision,accuracy,tn,fp,fn,tp
+LightGBM,True,0.5,0.838487,0.355992,0.170361,0.498542,0.346552,0.806799,0.716975,0.220669,0.725091,29515,11651,790,3299

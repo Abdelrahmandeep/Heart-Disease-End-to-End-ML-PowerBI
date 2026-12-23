@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Classification of Self-Reported Heart Disease Status from CDC BRFSS 2020 Survey Data</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.56in 0.52in 0.58in 0.52in;
+    @bottom-center {
+      content: counter(page);
+      font-family: "Times New Roman", Times, serif;
+      font-size: 8.5pt;
+      color: #444;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 9.15pt;
+    line-height: 1.24;
+    color: #111;
+    background: #eceef1;
+    margin: 0;
+    padding: 18px 0;
+  }
+
+  .paper {
+    width: 8.5in;
+    margin: 0 auto;
+    background: #fff;
+    padding: 0.56in 0.52in 0.58in 0.52in;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+  }
+
+  @media print {
+    body {
+      background: #fff;
+      padding: 0;
+    }
+    .paper {
+      width: auto;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+  }
+
+  .print-hint {
+    width: 8.5in;
+    margin: 0 auto 10px auto;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    color: #334155;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 14px;
+  }
+  .print-hint button {
+    background: #1e293b;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  @media print {
+    .print-hint { display: none; }
+  }
+
+  .journal-header {
+    text-align: right;
+    font-size: 7.9pt;
+    font-style: italic;
+    color: #333;
+    border-bottom: 0.75pt solid #b8bcc2;
+    padding-bottom: 3pt;
+    margin-bottom: 13pt;
+  }
+
+  .title-block {
+    text-align: center;
+    margin-bottom: 13pt;
+  }
+  .title-block h1 {
+    font-size: 16.8pt;
+    font-weight: normal;
+    line-height: 1.18;
+    margin: 0 0 8pt 0;
+    color: #000;
+  }
+  .authors {
+    font-size: 10.4pt;
+    margin: 0 0 2.5pt 0;
+  }
+  .affiliation {
+    font-size: 8.7pt;
+    color: #222;
+    margin: 1pt 0;
+  }
+
+  .two-col {
+    column-count: 2;
+    column-gap: 0.27in;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .abstract {
+    font-size: 8.2pt;
+    line-height: 1.22;
+    margin: 0 0 6.5pt 0;
+  }
+  .abstract strong {
+    font-style: italic;
+  }
+  .keywords {
+    font-size: 8.2pt;
+    line-height: 1.2;
+    margin: 0 0 8.5pt 0;
+  }
+  .keywords strong {
+    font-style: italic;
+  }
+
+  h2 {
+    font-size: 9.2pt;
+    font-weight: normal;
+    font-variant: small-caps;
+    letter-spacing: 0.35pt;
+    text-align: center;
+    margin: 9.5pt 0 4pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 8.85pt;
+    font-weight: normal;
+    font-style: italic;
+    text-align: left;
+    margin: 6.5pt 0 2.5pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 4.5pt 0;
+    text-indent: 1.1em;
+  }
+  p.no-indent {
+    text-indent: 0;
+  }
+
+  ol, ul {
+    margin: 2pt 0 4.5pt 0;
+    padding-left: 1.3em;
+    break-inside: avoid;
+  }
+  li {
+    margin-bottom: 2.3pt;
+    font-size: 8.75pt;
+    line-height: 1.2;
+    break-inside: avoid;
+  }
+
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 7.5pt;
+    color: #1a1a1a;
+  }
+
+  .equation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4.5pt 0;
+    padding: 2.5pt 2pt;
+    font-size: 8.2pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .eq-body {
+    flex: 1;
+    text-align: center;
+    font-style: italic;
+  }
+  .eq-num {
+    margin-left: 6pt;
+    font-style: normal;
+    white-space: nowrap;
+  }
+
+  .span-all {
+    column-span: all;
+    margin: 7pt 0 8pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .table-wrap {
+    margin: 6pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .table-caption {
+    font-size: 7.7pt;
+    font-variant: small-caps;
+    letter-spacing: 0.25pt;
+    text-align: center;
+    margin-bottom: 2.5pt;
+    color: #000;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.0pt;
+    line-height: 1.15;
+    text-align: left;
+  }
+  table.compact {
+    font-size: 6.55pt;
+  }
+  thead th {
+    border-top: 1.1pt solid #000;
+    border-bottom: 0.75pt solid #000;
+    padding: 2.8pt 3.2pt;
+    font-weight: bold;
+    vertical-align: bottom;
+    background: #f8f9fa;
+  }
+  tbody td {
+    border-bottom: 0.45pt solid #ccc;
+    padding: 2.2pt 3.2pt;
+    vertical-align: top;
+  }
+  tbody tr:last-child td {
+    border-bottom: 1.1pt solid #000;
+  }
+  tbody tr.highlight td {
+    background: #f1f5f9;
+    font-weight: bold;
+  }
+  .num {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .center {
+    text-align: center;
+  }
+  .table-note {
+    font-size: 6.7pt;
+    color: #333;
+    margin-top: 2.5pt;
+    font-style: italic;
+    text-align: left;
+  }
+
+  figure {
+    margin: 5pt 0;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+    border: 0.4pt solid #d9dce0;
+    display: block;
+    margin: 0 auto;
+  }
+  .fig-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.17in;
+    align-items: start;
+  }
+  figcaption {
+    font-size: 7.5pt;
+    line-height: 1.18;
+    text-align: justify;
+    margin-top: 2.5pt;
+    color: #111;
+  }
+
+  .refs {
+    font-size: 7.4pt;
+    line-height: 1.18;
+    margin-top: 3pt;
+  }
+  .refs p {
+    text-indent: -1.65em;
+    padding-left: 1.65em;
+    margin-bottom: 2.4pt;
+    text-align: left;
+    break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<div class="print-hint">
+  <span><strong>Print tip:</strong> Click <em>Print / Save as PDF</em> &rarr; Destination: <strong>Save as PDF</strong>, Paper: <strong>Letter</strong>, Margins: <strong>Default</strong>, enable <strong>Background graphics</strong>.</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<div class="paper">
+  <div class="journal-header">
+    Research Paper &middot; Applied Machine Learning &amp; Public Health Informatics (CDC BRFSS 2020) &middot; December 2026
+  </div>
+
+  <div class="title-block">
+    <h1>Classification of Self-Reported Heart Disease Status from CDC BRFSS 2020 Survey Data: A Leakage-Controlled, Calibrated, and Interpretable Study</h1>
+    <p class="authors">Abdelrahman Elnaggar</p>
+    <p class="affiliation">Teaching Assistant: Mohamed Shaaban</p>
+    <p class="affiliation">Egyptian Institute of Alexandria Academy for Management and Accounting, Alexandria, Egypt</p>
+  </div>
+
+  <div class="two-col">
+    <p class="abstract"><strong>Abstract&mdash;</strong>Population health surveys offer a low-cost way to study who reports heart disease, but machine learning results on these datasets are easy to overstate through duplicate-profile leakage, uncalibrated probabilities, and test-set threshold tuning. We compared seven classifiers for cross-sectional classification of <em>current self-reported</em> heart disease status (not future disease incidence) in the 2020 CDC Behavioral Risk Factor Surveillance System (BRFSS) extract (<em>N</em> = 319,795; 8.56% positive). Identical 17-predictor profiles were grouped before creating a stratified 70/15/15 train/validation/test split (223,861 / 47,967 / 47,967), and feature selection, model choice, calibration, and threshold selection used training and validation data only. An exact-deduplicated dataset (<em>N</em> = 301,717; 9.04% positive) was run as a sensitivity check. A 30-feature matrix without BMI terms matched a 34-feature set within 0.0003 validation ROC-AUC and was kept for simplicity. Across all five tuned model families, class weighting (or unweighted training for the MLP) outperformed SMOTE applied inside training folds. Under a pre-specified 0.002 validation ROC-AUC parsimony rule, class-weighted LightGBM with isotonic calibration reached a held-out test ROC-AUC of 0.8437 (95% CI 0.8381&ndash;0.8494), PR-AUC of 0.3395 (0.3274&ndash;0.3519), and Brier score of 0.0653 (0.0646&ndash;0.0660, down from 0.1691 uncalibrated). At the validation-selected Youden threshold (&tau; = 0.0933), test recall was 0.8170 (0.8053&ndash;0.8285), specificity 0.7164 (0.7121&ndash;0.7208), precision 0.2123 (0.2091&ndash;0.2159), and F1 0.3371 (0.3324&ndash;0.3423). In the deduplicated sensitivity run (<em>n</em> = 45,255 test), ROC-AUC was 0.8380 (0.8321&ndash;0.8435) and Brier score 0.0687. A logistic regression on raw survey columns performed nearly as well (0.8408 uncalibrated test ROC-AUC vs. 0.8439). SHAP values pointed to age, age-by-comorbidity interaction, self-rated health score, sex, and general health rating as the main inputs. Train-only K-Means clustering (<em>k</em> = 5), relabeled by observed training prevalence, separated test respondents from 0.71% to 27.92% observed heart disease prevalence.</p>
+
+    <p class="keywords"><strong>Keywords&mdash;</strong>heart disease classification; BRFSS 2020; LightGBM; probability calibration; group-aware splitting; data leakage; Optuna; SHAP; K-Means clustering</p>
+
+    <h2>I. Introduction</h2>
+    <p class="no-indent">Cardiovascular diseases caused an estimated 19.8 million deaths in 2022, roughly 32% of all deaths worldwide [1]. Confirming coronary heart disease requires clinical examination and diagnostic tests that cannot be run routinely across entire populations. Large telephone surveys such as the U.S. Centers for Disease Control and Prevention (CDC) Behavioral Risk Factor Surveillance System (BRFSS) [2] collect demographics, habits, and self-reported medical history from hundreds of thousands of adults, making it possible to measure how well non-clinical answers separate people who report heart disease from those who do not.</p>
+
+    <p>The target variable should be described accurately. The BRFSS <code>HeartDisease</code> column asks whether a respondent has <em>ever</em> been told they had coronary heart disease or a myocardial infarction. It records <em>existing, self-reported status</em> at the interview date rather than new events observed over time. Any model trained on it classifies current status; it cannot predict who will develop heart disease in the future.</p>
+
+    <p>Four recurring problems can make survey-based classification results look stronger or more useful than they are:</p>
+    <ol>
+      <li><strong>Duplicate-profile leakage.</strong> The cleaned 2020 BRFSS file contains 18,078 exact duplicate rows and 1,136 distinct 17-predictor profiles that carry both Yes and No outcomes. A random split places identical profiles in both training and test sets.</li>
+      <li><strong>Selection and threshold leakage.</strong> Picking a model or optimizing Youden&rsquo;s <em>J</em> cutoff on the test set inflates reported scores, and applying a default 0.50 cutoff at 8.56% prevalence hides the real trade-off between recall and precision.</li>
+      <li><strong>Uncalibrated scores.</strong> Class weighting improves minority recall at 0.50 by shifting log-odds upward, so raw outputs cannot be read as probabilities until they are recalibrated.</li>
+      <li><strong>Mismatched explanations and cluster names.</strong> Some pipelines explain a substitute model instead of the final classifier, or label clusters with hand-weighted risk scores that disagree with actual disease rates.</li>
+    </ol>
+
+    <p>This paper addresses all four points in one reproducible pipeline built only from the raw 2020 BRFSS CSV. We group identical 17-predictor profiles before making a stratified 70/15/15 split, repeat the workflow on the exact-deduplicated dataset (301,717 rows) as a sensitivity check, keep synthetic geographic/date reporting columns and hand-weighted risk scores out of supervised training, compare seven classifiers including a raw-column baseline using Optuna and in-fold SMOTE versus class weighting, select model, calibration, and threshold on validation only, compute 1,000-resample bootstrap 95% confidence intervals, generate SHAP, partial dependence, and learning-curve diagnostics on the chosen model alone, and fit train-only K-Means clusters (<em>k</em> = 5) named by observed training prevalence.</p>
+
+    <h2>II. Related Work</h2>
+    <p class="no-indent">Published heart disease classification studies differ widely in data source, duplicate handling, class-imbalance treatment, test prevalence, and reporting choices, so headline figures are not directly comparable. Table I summarizes six peer-reviewed studies alongside the present work.</p>
+
+    <div class="table-wrap span-all">
+      <div class="table-caption">TABLE I. Summary of Prior Peer-Reviewed Studies and This Work</div>
+      <table class="compact">
+        <thead>
+          <tr>
+            <th>Study</th>
+            <th>Venue &amp; Link / DOI</th>
+            <th>Dataset &amp; Size</th>
+            <th>Preprocessing / Imbalance</th>
+            <th>Primary Model(s)</th>
+            <th>Reported Metrics</th>
+            <th>Calibration / Group Split / XAI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Moore &amp; Bell (2022) [3]</td>
+            <td><em>Clin. Med. Insights Cardiol.</em>, 16; 10.1177/11795468221133611</td>
+            <td>UK Biobank prospective (&gt;500k; incident MI)</td>
+            <td>Prospective cohort; 90/10 split</td>
+            <td>XGBoost vs. LR</td>
+            <td>ROC-AUC: 0.86 (XGB) vs. 0.77 (LR)</td>
+            <td>Clinical markers; SHAP; not BRFSS</td>
+          </tr>
+          <tr>
+            <td>Deng, Lu &amp; Hu (2025) [4]</td>
+            <td><em>PLOS ONE</em>, e0330377; 10.1371/journal.pone.0330377</td>
+            <td>BRFSS 2015 (<em>n</em> = 253,680; 23,893 CHD+)</td>
+            <td>Default/tuned boosting</td>
+            <td>LightGBM</td>
+            <td>Acc. 90.60%; AUROC 0.8106 / 0.8111</td>
+            <td>LightGBM + SHAP; earlier 2015 survey</td>
+          </tr>
+          <tr>
+            <td>Sultan et al. (2025) [5]</td>
+            <td><em>Symmetry</em>, 17(2):185; 10.3390/sym17020185</td>
+            <td>BRFSS 2020 (<em>n</em> = 319,795, 18 cols)</td>
+            <td>SMOTE / Borderline-SMOTE</td>
+            <td>Stacking (NB, CB, DT &rarr; GB)</td>
+            <td>Acc., F1, Prec., Rec. &approx; 0.91</td>
+            <td>SHAP</td>
+          </tr>
+          <tr>
+            <td>Chen et al. (2026) [6]</td>
+            <td><em>Front. Mol. Biosci.</em>, 12:1763157; 10.3389/fmolb.2025.1763157</td>
+            <td>BRFSS 2020 (<em>n</em> = 319,795, 17 pred.)</td>
+            <td>Borderline-SMOTE on training; 2-layer stacking</td>
+            <td>NB, DT, CatBoost, GBT stacking</td>
+            <td>Acc. 86.69%; weighted F1 86.91%</td>
+            <td>SHAP</td>
+          </tr>
+          <tr>
+            <td>Imani et al. (2026) [7]</td>
+            <td><em>Am. Heart J. Plus</em>, 63:100719; 10.1016/j.ahjo.2026.100719</td>
+            <td>BRFSS 2022 (<em>n</em> = 221,643, 13 pred.)</td>
+            <td>SMOTE + 10-fold CV</td>
+            <td>XGBoost (vs. RF, LR, NB)</td>
+            <td>Acc. 94.2%; F1 85.3%; ROC-AUC 0.94</td>
+            <td>SHAP + BMI notes</td>
+          </tr>
+          <tr>
+            <td>Tangprasert et al. (2026) [8]</td>
+            <td><em>IJACSA</em>, 17(8):126&ndash;134; <a href="https://thesai.org/Downloads/Volume17No8/Paper_13-Explainable_Machine_Learning_for_Cardiovascular_Disease_Prediction.pdf">IJACSA PDF</a></td>
+            <td>BRFSS 2020 deduped (<em>n</em> = 301,717, 17 pred.)</td>
+            <td>Exact-row filter; cost-sensitive; 80/20 split</td>
+            <td>Tuned XGBoost (6 families)</td>
+            <td>F1 0.3939 (0.384&ndash;0.403); AUC 0.8362 (0.829&ndash;0.843); AP 0.3472</td>
+            <td>Cross-sectional framing &amp; SHAP; no calibration, no group split, no clustering</td>
+          </tr>
+          <tr class="highlight">
+            <td>This Study (2026)</td>
+            <td>Present work</td>
+            <td>BRFSS 2020 (319,795 primary; 301,717 sens.)</td>
+            <td>Group-aware 70/15/15; in-fold SMOTE vs. CW; Optuna; BMI ablation</td>
+            <td>Tuned LightGBM + isotonic (7 models)</td>
+            <td>Primary test: AUC 0.8437 (0.8381&ndash;0.8494); PR-AUC 0.3395; Brier 0.0653; Rec. 0.8170</td>
+            <td>Group split, isotonic calibration, bootstrap CIs, final-model SHAP/PDP/LC, train-only K-Means</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Because datasets, class-imbalance treatments, evaluation splits, and reported averaging schemes differ across these studies, their headline accuracy and F1 figures are not directly comparable [4]&ndash;[7]. The closest study to ours is Tangprasert et al. [8], which removes exact duplicate rows, uses cost-sensitive weights instead of synthetic oversampling, frames the task as classification of existing status, and reports approximate confidence intervals. It does not check probability calibration, isolate conflicting-label predictor profiles across splits, or perform respondent segmentation. Prospective clinical work such as Moore and Bell [3] shows why telephone-survey classifiers should not be conflated with longitudinal incident-disease models.</p>
+
+    <h2>III. Methods</h2>
+
+    <h3>A. Data and Duplicate Audit</h3>
+    <p class="no-indent">All modeling reads directly from the cleaned 2020 CDC BRFSS <em>Personal Key Indicators of Heart Disease</em> CSV (319,795 rows, 18 columns, no missing values) [2], [9]. The binary outcome <code>HeartDisease</code> marks whether a respondent reported ever being diagnosed with coronary heart disease or myocardial infarction (27,373 Yes, 8.56%; 292,422 No, 91.44%; ratio 10.68:1).</p>
+
+    <p>Because the file has no respondent ID, identical rows may be repeated entries or different people giving identical answers. Across all 18 columns, there are 18,078 extra exact duplicate rows (29,930 rows involved overall). The positive rate inside those extra duplicate rows is only 0.62%&mdash;well below the 8.56% overall rate&mdash;because younger, healthier profiles repeat most often. Removing exact duplicates leaves 301,717 rows (27,261 Yes, 9.04%; ratio 10.07:1). Across the 17 predictors alone, there are 300,581 unique profiles (12,512 multi-row groups in the primary data, max size 17), including 1,136 conflicting-label groups (3,178 rows) carrying both Yes and No targets. Our <strong>primary analysis</strong> keeps all 319,795 rows while locking identical 17-predictor profiles inside the same split and CV fold; our <strong>sensitivity analysis</strong> repeats the workflow on the 301,717 exact-deduplicated rows, still grouped on the 17 predictors.</p>
+
+    <h3>B. Group-Aware 70/15/15 Split</h3>
+    <p class="no-indent">Every unique 17-predictor combination received a deterministic integer group ID and was placed into one of 20 stratified folds (seed = 42): folds 0&ndash;13 for training (70%), 14&ndash;16 for validation (15%), and 17&ndash;19 for testing (15%). To avoid slow per-group Python loops over 300,581 groups, fold placement aggregated per-group (size, positives, negatives) with vectorized counts, placed multi-row groups largest-first by incremental squared-error balance, and distributed singletons per class round-robin. Assertions checked exact row partitioning, zero group overlap across every pair of splits, split shares within &plusmn;1.5% of 70/15/15, and class-rate deviation within &plusmn;0.5 percentage points (Table II). The test set stayed locked behind a flag until the single final evaluation.</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">TABLE II. Stratified Group-Aware 70/15/15 Split (seed = 42)</div>
+      <table class="compact">
+        <thead>
+          <tr>
+            <th>Mode / Split</th>
+            <th class="num">Rows (<em>n</em>)</th>
+            <th class="num">Groups</th>
+            <th class="num">Pos. (<em>n</em>)</th>
+            <th class="num">Pos. (%)</th>
+            <th class="num">Diff (pp)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Primary &mdash; Train</td><td class="num">223,861</td><td class="num">210,407</td><td class="num">19,165</td><td class="num">8.561</td><td class="num">+0.002</td></tr>
+          <tr><td>Primary &mdash; Val</td><td class="num">47,967</td><td class="num">45,087</td><td class="num">4,104</td><td class="num">8.556</td><td class="num">&minus;0.004</td></tr>
+          <tr><td>Primary &mdash; Test</td><td class="num">47,967</td><td class="num">45,087</td><td class="num">4,104</td><td class="num">8.556</td><td class="num">&minus;0.004</td></tr>
+          <tr><td>Sens. &mdash; Train</td><td class="num">211,205</td><td class="num">210,407</td><td class="num">19,083</td><td class="num">9.035</td><td class="num">0.000</td></tr>
+          <tr><td>Sens. &mdash; Val</td><td class="num">45,257</td><td class="num">45,087</td><td class="num">4,089</td><td class="num">9.035</td><td class="num">&minus;0.000</td></tr>
+          <tr><td>Sens. &mdash; Test</td><td class="num">45,255</td><td class="num">45,087</td><td class="num">4,089</td><td class="num">9.036</td><td class="num">+0.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>C. Features and Strict Role Separation</h3>
+    <p class="no-indent">One shared Python module produces identical features for training and inference and raises an error on any unmapped category rather than silently imputing medians. Binary survey flags map to {0, 1} (Male = 1, Female = 0), <code>Diabetic_Binary</code> maps Yes and gestational Yes to 1, <code>GenHealth</code> runs Poor = 0 to Excellent = 4, <code>AgeCategory</code> maps to midpoints (21&ndash;82) and four groups, <code>BMI_Category</code> uses WHO&rsquo;s six classes, <code>Race</code> uses five one-hot indicators, and <code>Sleep_Quality</code> encodes &lt;7 h, 7&ndash;9 h, and &gt;9 h.</p>
+
+    <p>Four domain summaries were computed: <code>Comorbidity_Count</code> (<em>CC</em> &isin; [0, 6]: Stroke, Diabetic_Binary, Asthma, KidneyDisease, SkinCancer, DiffWalking), <code>Lifestyle_Score</code> (&isin; [0, 100]: 25 activity + 25 sleep + 30 non-smoking + 20 non-heavy drinking), <code>Health_Score</code> (&isin; [4, 26], with <em>G</em> &isin; {1..5}):</p>
+
+    <div class="equation">
+      <div class="eq-body">Health_Score = 4G + 3(30 &minus; PhysicalHealth)/30 + 3(30 &minus; MentalHealth)/30</div>
+      <div class="eq-num">(1)</div>
+    </div>
+
+    <p class="no-indent">and <code>Risk_Score</code> (&isin; [0, 10]), used <strong>only for display, BI reporting, and K-Means clustering</strong>&mdash;never as a supervised model input:</p>
+
+    <div class="equation">
+      <div class="eq-body">Risk_Score = min(10, 1.5S + 1.5D + 1.5K<sub>stroke</sub> + 1.5B<sub>risk</sub> + 1.5&middot;min((Age&minus;18)/62, 1) + 0.5(1&minus;PA) + 0.5A + 1.5&middot;min(CC/3, 1))</div>
+      <div class="eq-num">(2)</div>
+    </div>
+
+    <p class="no-indent">where <em>S</em> = smoking, <em>D</em> = diabetes, <em>K</em><sub>stroke</sub> = stroke, <em>B</em><sub>risk</sub> &isin; {0.0, 0.3, 0.7, 1.0, 1.5} = stepped BMI risk, <em>PA</em> = physical activity, <em>A</em> = heavy alcohol use, and <em>CC</em> = comorbidity count. Synthetic state and date columns are rejected at load time. Four interaction terms (<code>Age_BMI_Interaction</code>, <code>Smoke_Diabetes</code>, <code>Comorbidity_Age</code>, <code>Stroke_Kidney</code>) formed a 34-feature candidate set tested against a 30-feature subset without the four BMI columns on train CV and validation only. Continuous features were standardized with <code>StandardScaler</code> fitted on training rows only.</p>
+
+    <h3>D. Models, Tuning, and Imbalance Handling</h3>
+    <p class="no-indent">Seven classifiers were trained on the locked split (seed = 42): (1) <code>LR_Raw_Baseline</code> (L2 Logistic Regression, <code>C=1.0</code>, <code>class_weight='balanced'</code>, 23 raw encoded columns); (2) engineered Logistic Regression; (3) LightGBM [10] (<code>is_unbalance=True</code>); (4) XGBoost [11] (<code>scale_pos_weight</code>); (5) Random Forest [12] (<code>class_weight='balanced'</code>); (6) MLP (<code>adam</code>, early stopping; unweighted vs. SMOTE because scikit-learn&rsquo;s MLP lacks <code>class_weight</code>); and (7) a 3-fold group-aware Stacking Ensemble combining LR, LightGBM, XGBoost, and RF with a balanced LR meta-learner.</p>
+
+    <p>Hyperparameters were tuned with Optuna (TPE sampler) [13] and SQLite persistence on a 50,000-row group-aware training subsample (3-fold group-aware CV maximizing ROC-AUC; budgets: LR 12, RF 20, XGB 25, LightGBM 25, MLP 15). Each tuned model then compared class weighting against SMOTE [14] applied strictly inside each training fold.</p>
+
+    <h3>E. Selection, Calibration, Threshold, XAI, and Clustering</h3>
+    <p class="no-indent">Primary selection used <strong>validation ROC-AUC</strong> (with PR-AUC reported alongside [15]); among models within 0.002 of the best validation ROC-AUC, we selected the simplest in order: <code>LR_Raw_Baseline</code> &rarr; Logistic Regression &rarr; LightGBM &rarr; XGBoost &rarr; Random Forest &rarr; MLP &rarr; Stacking Ensemble. On validation only, we compared no calibration, Platt scaling, and isotonic regression via 5-fold group-aware out-of-fold Brier score. The decision threshold &tau; was chosen on those out-of-fold calibrated probabilities by maximizing Youden&rsquo;s <em>J</em> [16]:</p>
+
+    <div class="equation">
+      <div class="eq-body">J(&tau;) = Sensitivity(&tau;) + Specificity(&tau;) &minus; 1 = TPR(&tau;) &minus; FPR(&tau;)</div>
+      <div class="eq-num">(3)</div>
+    </div>
+
+    <p>Test uncertainty uses 95% confidence intervals from 1,000 stratified bootstrap resamples, and assertions checked that confusion-matrix counts, ROC legends, and PR legends matched exported JSON/CSV tables within 0.0001. SHAP [17] (<code>TreeExplainer</code>, 1,000 primary test rows), partial dependence plots, and a 3-fold group-aware learning curve (9,949 to 49,747 training rows) were run on the final model only. K-Means (<em>k</em> = 5, <code>n_init=10</code>) was fitted on training rows only across six features (<code>BMI</code>, <code>Age_Numeric</code>, <code>Risk_Score</code>, <code>Comorbidity_Count</code>, <code>Lifestyle_Score</code>, <code>Health_Score</code>) and named strictly from observed training HD rate relative to overall training prevalence (8.56%): below 0.5&times; = Low Risk, above 2.0&times; = High Risk, and remaining clusters ordered ascending as Average Risk A/B/C.</p>
+
+    <p>The trained model, calibrator, threshold, K-Means artifacts, and shared feature module were also connected to a containerized bilingual (English and Arabic RTL) web interface backed by a star-schema database and BI dashboards, returning calibrated probabilities, screening flags, segment labels, and local SHAP explanations for individual inputs. The interface itself was not evaluated in this study.</p>
+
+    <h2>IV. Results</h2>
+
+    <h3>A. BMI Ablation and Imbalance Comparison</h3>
+    <p class="no-indent">Adding the four BMI features raised LightGBM validation ROC-AUC by +0.000314 (Table III), below the 0.002 cutoff, so the simpler 30-feature set was used for all engineered models. On 3-fold group-aware CV (Table IV), class weighting (unweighted for MLP) beat in-fold SMOTE in all five tuned model families; the largest drop occurred in the MLP (&minus;0.0623 ROC-AUC).</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">TABLE III. Validation-Only BMI Feature Ablation (LightGBM)</div>
+      <table class="compact">
+        <thead>
+          <tr>
+            <th>Feature Set</th>
+            <th class="center"><em>p</em></th>
+            <th class="num">CV AUC (&plusmn;Std)</th>
+            <th class="num">Val AUC</th>
+            <th class="num">Val PR</th>
+            <th class="num">Val Brier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>With BMI</td><td class="center">34</td><td class="num">0.8437 &plusmn; 0.0012</td><td class="num">0.8392</td><td class="num">0.3470</td><td class="num">0.1677</td></tr>
+          <tr class="highlight"><td>No BMI (sel.)</td><td class="center">30</td><td class="num">0.8436 &plusmn; 0.0013</td><td class="num">0.8389</td><td class="num">0.3465</td><td class="num">0.1683</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap span-all">
+      <div class="table-caption">TABLE IV. In-Fold SMOTE vs. Class Weighting on Group-Aware 3-Fold CV (<em>n</em> = 50,000 Subsample)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Model Family</th>
+            <th class="center">Trials</th>
+            <th class="num">CW CV ROC-AUC (&plusmn;Std)</th>
+            <th class="num">CW CV PR-AUC</th>
+            <th class="num">SMOTE CV ROC-AUC (&plusmn;Std)</th>
+            <th class="num">SMOTE CV PR-AUC</th>
+            <th class="num">&Delta; ROC-AUC (SMOTE &minus; CW)</th>
+            <th class="center">Selected</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Logistic Regression</td><td class="center">12</td><td class="num">0.8428 &plusmn; 0.0005</td><td class="num">0.3512</td><td class="num">0.8415 &plusmn; 0.0005</td><td class="num">0.3496</td><td class="num">&minus;0.0014</td><td class="center">class_weight</td></tr>
+          <tr><td>LightGBM</td><td class="center">25</td><td class="num">0.8428 &plusmn; 0.0007</td><td class="num">0.3524</td><td class="num">0.8303 &plusmn; 0.0009</td><td class="num">0.3146</td><td class="num">&minus;0.0125</td><td class="center">class_weight</td></tr>
+          <tr><td>XGBoost</td><td class="center">25</td><td class="num">0.8436 &plusmn; 0.0009</td><td class="num">0.3544</td><td class="num">0.8329 &plusmn; 0.0016</td><td class="num">0.3273</td><td class="num">&minus;0.0107</td><td class="center">class_weight</td></tr>
+          <tr><td>Random Forest</td><td class="center">20</td><td class="num">0.8397 &plusmn; 0.0018</td><td class="num">0.3445</td><td class="num">0.8338 &plusmn; 0.0019</td><td class="num">0.3265</td><td class="num">&minus;0.0059</td><td class="center">class_weight</td></tr>
+          <tr><td>MLP <em>(unweighted vs. SMOTE)</em></td><td class="center">15</td><td class="num">0.8433 &plusmn; 0.0008</td><td class="num">0.3510</td><td class="num">0.7810 &plusmn; 0.0064</td><td class="num">0.2652</td><td class="num">&minus;0.0623</td><td class="center">unweighted</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>B. Validation Selection, Calibration, and Test Performance</h3>
+    <p class="no-indent">On validation (Table V), four models sat within 0.002 of the best ROC-AUC (0.8392): LightGBM (0.8392), MLP (0.8390), Stacking (0.8388), and XGBoost (0.8378). LightGBM was the simplest of the four and also led validation ROC-AUC outright, training in 7.66 s versus 68.17 s for Stacking (<code>n_estimators=600</code>, <code>num_leaves=15</code>, <code>lr=0.0137</code>, <code>min_child_samples=34</code>, <code>subsample=0.6011</code>, <code>colsample_bytree=0.8472</code>, <code>reg_alpha=0.0650</code>, <code>reg_lambda=0.0473</code>). Five-fold out-of-fold calibration selected <strong>isotonic regression</strong> (Brier 0.0658, log-loss 0.2276) over Platt scaling (0.0661, 0.2284) and uncalibrated scores (0.1700, 0.4972), yielding Youden threshold <strong>&tau; = 0.0933</strong> (<em>J</em> = 0.5286). In the sensitivity run, isotonic regression also won (0.0684 vs. 0.0687 sigmoid and 0.1692 uncalibrated; &tau; = 0.0748).</p>
+
+    <div class="table-wrap span-all">
+      <div class="table-caption">TABLE V. Primary Validation Leaderboard (<em>n</em> = 47,967, Uncalibrated, &tau; = 0.50, Test Set Locked)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th class="center">Rank</th>
+            <th class="center"><em>p</em></th>
+            <th class="num">Val ROC-AUC</th>
+            <th class="num">Val PR-AUC</th>
+            <th class="num">Val Brier</th>
+            <th class="num">Val F1</th>
+            <th class="num">Val Recall</th>
+            <th class="num">Val Prec.</th>
+            <th class="num">Val Acc.</th>
+            <th class="num">Train (s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight"><td>LightGBM (selected)</td><td class="center">3</td><td class="center">30</td><td class="num">0.8392</td><td class="num">0.3455</td><td class="num">0.1700</td><td class="num">0.3372</td><td class="num">0.8039</td><td class="num">0.2134</td><td class="num">0.7296</td><td class="num">7.66</td></tr>
+          <tr><td>MLP (unweighted)</td><td class="center">6</td><td class="center">30</td><td class="num">0.8390</td><td class="num">0.3447</td><td class="num">0.0657</td><td class="num">0.1176</td><td class="num">0.0651</td><td class="num">0.6138</td><td class="num">0.9165</td><td class="num">46.11</td></tr>
+          <tr><td>Stacking Ensemble</td><td class="center">7</td><td class="center">30</td><td class="num">0.8388</td><td class="num">0.3448</td><td class="num">0.1700</td><td class="num">0.3390</td><td class="num">0.7946</td><td class="num">0.2155</td><td class="num">0.7349</td><td class="num">68.17</td></tr>
+          <tr><td>XGBoost</td><td class="center">4</td><td class="center">30</td><td class="num">0.8378</td><td class="num">0.3429</td><td class="num">0.1703</td><td class="num">0.3364</td><td class="num">0.8007</td><td class="num">0.2129</td><td class="num">0.7297</td><td class="num">5.27</td></tr>
+          <tr><td>Logistic Regression</td><td class="center">2</td><td class="center">30</td><td class="num">0.8367</td><td class="num">0.3404</td><td class="num">0.1695</td><td class="num">0.3410</td><td class="num">0.7802</td><td class="num">0.2182</td><td class="num">0.7420</td><td class="num">4.06</td></tr>
+          <tr><td>LR_Raw_Baseline</td><td class="center">1</td><td class="center">23</td><td class="num">0.8366</td><td class="num">0.3404</td><td class="num">0.1685</td><td class="num">0.3434</td><td class="num">0.7731</td><td class="num">0.2207</td><td class="num">0.7471</td><td class="num">2.51</td></tr>
+          <tr><td>Random Forest</td><td class="center">5</td><td class="center">30</td><td class="num">0.8349</td><td class="num">0.3381</td><td class="num">0.1656</td><td class="num">0.3352</td><td class="num">0.7912</td><td class="num">0.2127</td><td class="num">0.7315</td><td class="num">11.75</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap span-all">
+      <div class="table-caption">TABLE VI. Held-Out Test Comparison &mdash; All Seven Models, Primary (<em>n</em> = 47,967, Uncalibrated, &tau; = 0.50)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th class="num">ROC-AUC</th>
+            <th class="num">PR-AUC</th>
+            <th class="num">Brier</th>
+            <th class="num">F1</th>
+            <th class="num">Recall</th>
+            <th class="num">Spec.</th>
+            <th class="num">Prec.</th>
+            <th class="num">Acc.</th>
+            <th class="center">TN / FP / FN / TP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight"><td>LightGBM (selected)</td><td class="num">0.8439</td><td class="num">0.3505</td><td class="num">0.1691</td><td class="num">0.3406</td><td class="num">0.8099</td><td class="num">0.7243</td><td class="num">0.2156</td><td class="num">0.7317</td><td class="center">31,772 / 12,091 / 780 / 3,324</td></tr>
+          <tr><td>Stacking Ensemble</td><td class="num">0.8436</td><td class="num">0.3503</td><td class="num">0.1689</td><td class="num">0.3443</td><td class="num">0.8043</td><td class="num">0.7317</td><td class="num">0.2190</td><td class="num">0.7379</td><td class="center">32,094 / 11,769 / 803 / 3,301</td></tr>
+          <tr><td>MLP (unweighted)</td><td class="num">0.8433</td><td class="num">0.3491</td><td class="num">0.0653</td><td class="num">0.1105</td><td class="num">0.0612</td><td class="num">0.9957</td><td class="num">0.5718</td><td class="num">0.9158</td><td class="center">43,675 / 188 / 3,853 / 251</td></tr>
+          <tr><td>XGBoost</td><td class="num">0.8427</td><td class="num">0.3483</td><td class="num">0.1693</td><td class="num">0.3404</td><td class="num">0.8095</td><td class="num">0.7243</td><td class="num">0.2155</td><td class="num">0.7316</td><td class="center">31,769 / 12,094 / 782 / 3,322</td></tr>
+          <tr><td>Logistic Regression</td><td class="num">0.8413</td><td class="num">0.3463</td><td class="num">0.1685</td><td class="num">0.3458</td><td class="num">0.7897</td><td class="num">0.7401</td><td class="num">0.2214</td><td class="num">0.7444</td><td class="center">32,464 / 11,399 / 863 / 3,241</td></tr>
+          <tr><td>LR_Raw_Baseline</td><td class="num">0.8408</td><td class="num">0.3461</td><td class="num">0.1675</td><td class="num">0.3491</td><td class="num">0.7819</td><td class="num">0.7475</td><td class="num">0.2247</td><td class="num">0.7505</td><td class="center">32,789 / 11,074 / 895 / 3,209</td></tr>
+          <tr><td>Random Forest</td><td class="num">0.8392</td><td class="num">0.3411</td><td class="num">0.1650</td><td class="num">0.3380</td><td class="num">0.7953</td><td class="num">0.7277</td><td class="num">0.2146</td><td class="num">0.7335</td><td class="center">31,920 / 11,943 / 840 / 3,264</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap span-all">
+      <div class="table-caption">TABLE VII. Final Selected LightGBM Test Performance With 1,000-Resample Stratified Bootstrap 95% CIs</div>
+      <table class="compact">
+        <thead>
+          <tr>
+            <th>Run &amp; Operating Point</th>
+            <th class="center">&tau;</th>
+            <th class="center">ROC-AUC (95% CI)</th>
+            <th class="center">PR-AUC (95% CI)</th>
+            <th class="center">Brier (95% CI)</th>
+            <th class="center">Recall (95% CI)</th>
+            <th class="center">Spec. (95% CI)</th>
+            <th class="center">Prec. (95% CI)</th>
+            <th class="center">F1 (95% CI)</th>
+            <th class="center">Acc. (95% CI)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td>Primary, Cal. @ Youden</td>
+            <td class="center">0.0933</td>
+            <td class="center">0.8437 (0.8381&ndash;0.8494)</td>
+            <td class="center">0.3395 (0.3274&ndash;0.3519)</td>
+            <td class="center">0.0653 (0.0646&ndash;0.0660)</td>
+            <td class="center">0.8170 (0.8053&ndash;0.8285)</td>
+            <td class="center">0.7164 (0.7121&ndash;0.7208)</td>
+            <td class="center">0.2123 (0.2091&ndash;0.2159)</td>
+            <td class="center">0.3371 (0.3324&ndash;0.3423)</td>
+            <td class="center">0.7250 (0.7212&ndash;0.7291)</td>
+          </tr>
+          <tr>
+            <td>Primary, Cal. @ 0.50</td>
+            <td class="center">0.5000</td>
+            <td class="center">0.8437 (0.8381&ndash;0.8494)</td>
+            <td class="center">0.3395 (0.3274&ndash;0.3519)</td>
+            <td class="center">0.0653 (0.0646&ndash;0.0660)</td>
+            <td class="center">0.0816 (0.0731&ndash;0.0899)</td>
+            <td class="center">0.9939 (0.9931&ndash;0.9946)</td>
+            <td class="center">0.5574 (0.5212&ndash;0.5959)</td>
+            <td class="center">0.1424 (0.1286&ndash;0.1559)</td>
+            <td class="center">0.9159 (0.9150&ndash;0.9168)</td>
+          </tr>
+          <tr>
+            <td>Primary, Uncal. @ 0.50</td>
+            <td class="center">0.5000</td>
+            <td class="center">0.8439</td>
+            <td class="center">0.3505</td>
+            <td class="center">0.1691</td>
+            <td class="center">0.8099</td>
+            <td class="center">0.7243</td>
+            <td class="center">0.2156</td>
+            <td class="center">0.3406</td>
+            <td class="center">0.7317</td>
+          </tr>
+          <tr>
+            <td>Sensitivity, Cal. @ Youden</td>
+            <td class="center">0.0748</td>
+            <td class="center">0.8380 (0.8321&ndash;0.8435)</td>
+            <td class="center">0.3447 (0.3314&ndash;0.3570)</td>
+            <td class="center">0.0687 (0.0681&ndash;0.0695)</td>
+            <td class="center">0.8173 (0.8051&ndash;0.8288)</td>
+            <td class="center">0.7071 (0.7028&ndash;0.7116)</td>
+            <td class="center">0.2170 (0.2136&ndash;0.2203)</td>
+            <td class="center">0.3430 (0.3378&ndash;0.3477)</td>
+            <td class="center">0.7171 (0.7131&ndash;0.7213)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="table-note">Primary calibrated confusion matrix (&tau; = 0.0933, <em>n</em> = 47,967): TN = 31,425, FP = 12,438, FN = 751, TP = 3,353. Sensitivity calibrated confusion matrix (&tau; = 0.0748, <em>n</em> = 45,255): TN = 29,110, FP = 12,056, FN = 747, TP = 3,342. All CM, ROC, and PR checks passed within 0.0001.</div>
+    </div>
+
+    <div class="span-all fig-pair">
+      <figure>
+        <img src="Machine Learning/outputs/verified/figures/primary/fig_roc_curves.png" alt="ROC curves primary test set" />
+        <figcaption>Fig. 1. ROC curves for all seven classifiers on the primary held-out test set (<em>n</em> = 47,967, uncalibrated). The curves overlap closely (0.8392&ndash;0.8439).</figcaption>
+      </figure>
+      <figure>
+        <img src="Machine Learning/outputs/verified/figures/primary/fig_pr_curve.png" alt="PR curve LightGBM primary" />
+        <figcaption>Fig. 2. Precision&ndash;recall curve for calibrated LightGBM on the primary test set (PR-AUC = 0.3395 vs. 0.0856 prevalence baseline).</figcaption>
+      </figure>
+    </div>
+
+    <div class="span-all fig-pair">
+      <figure>
+        <img src="Machine Learning/outputs/verified/figures/primary/fig_confusion_matrix.png" alt="Confusion matrix LightGBM primary" />
+        <figcaption>Fig. 3. Confusion matrix for calibrated LightGBM at &tau; = 0.0933 (TN = 31,425, FP = 12,438, FN = 751, TP = 3,353).</figcaption>
+      </figure>
+      <figure>
+        <img src="Machine Learning/outputs/verified/figures/primary/fig_calibration_curve.png" alt="Calibration curve LightGBM primary" />
+        <figcaption>Fig. 4. Calibration curve on the primary test set (10 quantile bins). Uncalibrated class-weighted LightGBM overpredicts probabilities (Brier = 0.1691); isotonic calibration aligns them with observed rates (Brier = 0.0653).</figcaption>
+      </figure>
+    </div>
+
+    <h3>C. What the Final Model Relies On</h3>
+    <p class="no-indent">All explanation plots were produced from the final LightGBM model. Table VIII gives the top 12 features by mean |SHAP| on 1,000 primary test rows. These values describe model dependence rather than causal effects. On the group-aware 3-fold learning curve (Fig. 8), training ROC-AUC fell from 0.9021 to 0.8616 while CV validation ROC-AUC rose from 0.8311 to 0.8414 as training size grew from 9,949 to 49,747 rows per fold, narrowing the gap from 0.0710 to 0.0202.</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">TABLE VIII. Top 12 LightGBM Features by Mean |SHAP|</div>
+      <table class="compact">
+        <thead>
+          <tr><th class="center">#</th><th>Feature</th><th class="num">Mean |SHAP|</th><th>Type</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="center">1</td><td><code>Age_Numeric</code></td><td class="num">0.7236</td><td>Engineered midpoint</td></tr>
+          <tr><td class="center">2</td><td><code>Comorbidity_Age</code></td><td class="num">0.3949</td><td>Interaction</td></tr>
+          <tr><td class="center">3</td><td><code>Health_Score</code></td><td class="num">0.3433</td><td>Composite score</td></tr>
+          <tr><td class="center">4</td><td><code>Sex</code></td><td class="num">0.3117</td><td>Raw binary</td></tr>
+          <tr><td class="center">5</td><td><code>GenHealth</code></td><td class="num">0.1314</td><td>Raw ordinal</td></tr>
+          <tr><td class="center">6</td><td><code>Smoking</code></td><td class="num">0.1068</td><td>Raw binary</td></tr>
+          <tr><td class="center">7</td><td><code>Age_Group</code></td><td class="num">0.0985</td><td>Engineered ordinal</td></tr>
+          <tr><td class="center">8</td><td><code>Lifestyle_Score</code></td><td class="num">0.0809</td><td>Composite score</td></tr>
+          <tr><td class="center">9</td><td><code>Stroke</code></td><td class="num">0.0669</td><td>Raw binary</td></tr>
+          <tr><td class="center">10</td><td><code>PhysicalHealth</code></td><td class="num">0.0487</td><td>Raw numeric</td></tr>
+          <tr><td class="center">11</td><td><code>SleepTime</code></td><td class="num">0.0456</td><td>Raw numeric</td></tr>
+          <tr><td class="center">12</td><td><code>MentalHealth</code></td><td class="num">0.0255</td><td>Raw numeric</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="span-all fig-pair">
+      <figure>
+        <img src="Machine Learning/outputs/verified/figures/primary/fig_shap_bar.png" alt="SHAP bar chart LightGBM" />
+        <figcaption>Fig. 5. Top 15 features ranked by mean absolute SHAP value for the final LightGBM model (<em>n</em> = 1,000 test rows).</figcaption>
+      </figure>
+      <figure>
+        <img src="Machine Learning/outputs/verified/figures/primary/fig_shap_beeswarm.png" alt="SHAP beeswarm LightGBM" />
+        <figcaption>Fig. 6. SHAP beeswarm summary for 1,000 test respondents. Higher values of age, <code>Comorbidity_Age</code>, male sex (1), smoking, and stroke raise log-odds; higher <code>Health_Score</code>, <code>GenHealth</code>, and <code>Lifestyle_Score</code> lower them.</figcaption>
+      </figure>
+    </div>
+
+    <div class="span-all">
+      <figure>
+        <img src="Machine Learning/outputs/verified/figures/primary/fig_pdp_final.png" alt="Partial dependence plots LightGBM" />
+        <figcaption>Fig. 7. Partial dependence plots for the top three LightGBM inputs (standardized units). Values on the vertical axis are uncalibrated model outputs, not calibrated risk probabilities. Model response rises with <code>Age_Numeric</code> (~0.17 to ~0.60), rises with <code>Comorbidity_Age</code> between 0.3 and 0.85 SD before plateauing and rising above 1.75 SD, and drops as <code>Health_Score</code> increases (~0.46 to ~0.27).</figcaption>
+      </figure>
+    </div>
+
+    <div class="span-all">
+      <figure style="max-width: 68%; margin: 4pt auto;">
+        <img src="Machine Learning/outputs/verified/figures/primary/fig_learning_curve_final.png" alt="Learning curve LightGBM" />
+        <figcaption>Fig. 8. Group-aware 3-fold learning curve (9,949 to 49,747 training rows per fold). Training ROC-AUC falls from 0.9021 to 0.8616 while CV validation ROC-AUC rises from 0.8311 to 0.8414 (gap 0.0710 to 0.0202).</figcaption>
+      </figure>
+    </div>
+
+    <h3>D. Respondent Segments</h3>
+    <p class="no-indent">Five K-Means clusters fitted on training data only and named by observed training prevalence relative to 8.56% split respondents into one low-rate cluster (0.71%), three near-average clusters (5.69%, 7.46%, 8.55% on test), and one high-rate cluster (27.92%), a 39.3&times; test contrast (Table IX). Under an earlier heuristic ordering by <code>Risk_Score</code>, Cluster 0 (younger adults with mean BMI 38.6 and 5.63% train HD rate) had been mislabeled High Risk; prevalence-based labeling removed that error. Calibrated LightGBM probabilities matched observed test rates within 0.3 percentage points in every segment.</p>
+
+    <div class="table-wrap span-all">
+      <div class="table-caption">TABLE IX. Five Train-Only K-Means Segments Relabeled by Observed Training HD Rate (Primary Analysis)</div>
+      <table class="compact">
+        <thead>
+          <tr>
+            <th class="center">ID</th>
+            <th>Label (vs. Train Prev.)</th>
+            <th class="num">Train <em>n</em> (%)</th>
+            <th class="num">Age</th>
+            <th class="num">BMI</th>
+            <th class="num">Comorb.</th>
+            <th class="num">Risk Score</th>
+            <th class="num">Train HD%</th>
+            <th class="num">Test <em>n</em> (%)</th>
+            <th class="num">Test Cal. Prob.</th>
+            <th class="num">Test Obs. HD%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="center">3</td><td>Low Risk (&lt;0.5&times;)</td><td class="num">57,648 (25.8%)</td><td class="num">34.0</td><td class="num">25.6</td><td class="num">0.14</td><td class="num">1.12</td><td class="num">0.71%</td><td class="num">12,345 (25.7%)</td><td class="num">0.75%</td><td class="num">0.71%</td></tr>
+          <tr><td class="center">0</td><td>Average Risk A</td><td class="num">27,260 (12.2%)</td><td class="num">48.9</td><td class="num">38.6</td><td class="num">0.52</td><td class="num">3.64</td><td class="num">5.63%</td><td class="num">5,747 (12.0%)</td><td class="num">5.41%</td><td class="num">5.69%</td></tr>
+          <tr><td class="center">1</td><td>Average Risk B</td><td class="num">66,418 (29.7%)</td><td class="num">67.5</td><td class="num">26.2</td><td class="num">0.38</td><td class="num">2.31</td><td class="num">7.71%</td><td class="num">14,329 (29.9%)</td><td class="num">7.67%</td><td class="num">7.46%</td></tr>
+          <tr><td class="center">2</td><td>Average Risk C</td><td class="num">42,308 (18.9%)</td><td class="num">56.1</td><td class="num">26.5</td><td class="num">0.38</td><td class="num">3.29</td><td class="num">8.28%</td><td class="num">8,885 (18.5%)</td><td class="num">8.27%</td><td class="num">8.55%</td></tr>
+          <tr class="highlight"><td class="center">4</td><td>High Risk (&gt;2.0&times;)</td><td class="num">30,227 (13.5%)</td><td class="num">67.5</td><td class="num">31.4</td><td class="num">2.17</td><td class="num">5.57</td><td class="num">28.45%</td><td class="num">6,661 (13.9%)</td><td class="num">28.19%</td><td class="num">27.92%</td></tr>
+        </tbody>
+      </table>
+      <div class="table-note">In the deduplicated sensitivity run (<em>n</em> = 45,255 test), the five segments showed the same pattern: 0.83%, 5.36%, 8.03%, 8.95%, and 28.65% (with arbitrary cluster IDs permuted by K-Means).</div>
+    </div>
+
+    <h2>V. Discussion</h2>
+    <p class="no-indent">The main empirical finding is how little model choice mattered on this dataset. The selected LightGBM model exceeded a logistic regression on raw survey columns by 0.0031 in uncalibrated test ROC-AUC (0.8439 vs. 0.8408), and engineered LightGBM exceeded engineered logistic regression (0.8413) by 0.0026. Most of the predictive signal is already present in the raw indicators. Where interpretability and simple coefficients matter most, logistic regression is a defensible choice; LightGBM was picked under our pre-specified rule because it led validation ROC-AUC, matched or beat more complex models (MLP, Stacking), supports exact TreeSHAP, and trained nearly nine times faster than Stacking.</p>
+
+    <p>Calibration and threshold choice had a far larger practical effect than small AUC differences. Before calibration, class-weighted LightGBM systematically overpredicted probabilities (Brier = 0.1691). Isotonic regression cut Brier score to 0.0653 at a small PR-AUC cost (0.3505 &rarr; 0.3395) caused by step-function ties. After calibration, leaving the decision cutoff at 0.50 reduced recall from 0.8170 to 0.0816 while pushing accuracy to 0.9159&mdash;a misleading headline. Moving the threshold to &tau; = 0.0933 (chosen on validation out-of-fold calibrated scores) recovered 81.7% recall near the cohort&rsquo;s natural prevalence.</p>
+
+    <p>Results from prior BRFSS studies are not directly comparable to ours or to each other because survey waves, preprocessing steps, class-imbalance treatments, test splits, and reported averaging schemes differ across papers [4]&ndash;[7]. In our controlled CV test, in-fold SMOTE lowered ROC-AUC for every tuned model family evaluated at natural prevalence, dropping MLP ROC-AUC by 0.0623. The full and deduplicated runs use different held-out test sets (<em>n</em> = 47,967 with 8.56% positive vs. <em>n</em> = 45,255 with 9.04% positive), so we report both without treating the difference as an effect of deduplication: the full run reached ROC-AUC 0.8437 (0.8381&ndash;0.8494) and PR-AUC 0.3395 (0.3274&ndash;0.3519), while the deduplicated run reached ROC-AUC 0.8380 (0.8321&ndash;0.8435) and PR-AUC 0.3447 (0.3314&ndash;0.3570). On the deduplicated extract, Tangprasert et al. [8] reported ROC-AUC 0.8362, which is close to our deduplicated test result. Similarly, naming K-Means clusters by observed training prevalence avoided mislabeling younger respondents with high BMI (5.69% test HD rate) as high risk.</p>
+
+    <h2>VI. Limitations</h2>
+    <ul>
+      <li><strong>Self-reported cross-sectional data.</strong> All predictors and outcomes come from one telephone interview, with no blood pressure, lipid, HbA1c, troponin, or ECG measurements. Recall errors and undiagnosed disease add label noise, and no claim about causality or future risk is supported.</li>
+      <li><strong>Reverse association in health ratings.</strong> <code>GenHealth</code> and <code>Health_Score</code> rank among the top five SHAP inputs, but poor self-rated health can follow an existing heart disease diagnosis rather than precede it.</li>
+      <li><strong>Missing survey weights and respondent IDs.</strong> The cleaned extract omits BRFSS sampling weights, strata, primary sampling units, and IDs. Results describe unweighted record-level performance rather than national U.S. estimates, and duplicate rows cannot be confirmed as repeated interviews.</li>
+      <li><strong>Single validation split and prior exploration.</strong> One validation set was used for model selection, calibration, and threshold choice. In addition, earlier exploratory versions of this project were evaluated on other splits of the same CSV file, so the final test rows were not entirely new to the author.</li>
+      <li><strong>Low precision at high recall.</strong> At 21.2% precision, roughly four in five positive flags are false positives (12,438 FP vs. 3,353 TP). The model is unsuitable for standalone diagnosis.</li>
+      <li><strong>Scope and synthetic BI fields.</strong> No external dataset or age/sex/race subgroup calibration audit was run. The learning curve capped training size at 49,747 rows per fold. The companion web interface was not evaluated in this study, and optional geographic/date fields in the BI layer are synthetic and excluded from modeling.</li>
+    </ul>
+
+    <h2>VII. Conclusion</h2>
+    <p class="no-indent">On the 2020 CDC BRFSS extract, non-clinical survey answers separated respondents reporting heart disease from those who did not with a held-out test ROC-AUC of 0.8437 (95% CI 0.8381&ndash;0.8494; 0.8380 after removing exact duplicates). A logistic regression on raw survey columns performed nearly as well (0.8408 uncalibrated test ROC-AUC). Class weighting beat in-fold SMOTE for every tuned model family, isotonic calibration reduced test Brier score from 0.1691 to 0.0653, and threshold selection on calibrated validation scores (&tau; = 0.0933) was required to retain useful recall (0.8170, precision 0.2123). Train-only K-Means clustering separated test respondents from 0.71% to 27.92% observed prevalence. Future work should test models without subjective health proxies, check calibration across age, sex, and race subgroups, and validate on external longitudinal cohorts with clinical measurements.</p>
+
+    <h3>AI Assistance</h3>
+    <p class="no-indent" style="font-size: 8.0pt;">AI tools were used to help refactor the analysis code and to draft and edit the manuscript. The author ran the experiments and takes responsibility for the content.</p>
+
+    <h2>References</h2>
+    <div class="refs">
+      <p>[1] World Health Organization, &ldquo;Cardiovascular diseases (CVDs): Fact sheet,&rdquo; 31 July 2025. https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)</p>
+      <p>[2] Centers for Disease Control and Prevention, &ldquo;Behavioral Risk Factor Surveillance System (BRFSS),&rdquo; 2020. https://www.cdc.gov/brfss/</p>
+      <p>[3] A. Moore and M. Bell, &ldquo;XGBoost, a novel explainable AI technique, in the prediction of myocardial infarction: A UK Biobank cohort study,&rdquo; <em>Clin. Med. Insights Cardiol.</em>, vol. 16, 2022, doi: 10.1177/11795468221133611.</p>
+      <p>[4] L. Deng, K. Lu, and H. Hu, &ldquo;An interpretable LightGBM model for predicting coronary heart disease: Enhancing clinical decision-making with machine learning,&rdquo; <em>PLOS ONE</em>, p. e0330377, 2025, doi: 10.1371/journal.pone.0330377.</p>
+      <p>[5] S. Q. Sultan, N. Javaid, N. Alrajeh, and M. Aslam, &ldquo;Machine learning-based stacking ensemble model for prediction of heart disease with explainable AI and K-fold cross-validation: A symmetric approach,&rdquo; <em>Symmetry</em>, vol. 17, no. 2, p. 185, 2025, doi: 10.3390/sym17020185.</p>
+      <p>[6] Y. Chen et al., &ldquo;An interpretability heart disease prediction model based on stacking ensemble with SHAP,&rdquo; <em>Front. Mol. Biosci.</em>, vol. 12, p. 1763157, 2026, doi: 10.3389/fmolb.2025.1763157.</p>
+      <p>[7] M. Imani et al., &ldquo;Predicting cardiovascular diseases using imbalanced data: An XGBoost-based analysis of the 2022 BRFSS dataset,&rdquo; <em>Am. Heart J. Plus</em>, vol. 63, p. 100719, 2026, doi: 10.1016/j.ahjo.2026.100719.</p>
+      <p>[8] S. Tangprasert, S. Chantasen, N. Bhumpenpein, Y. Nilsiam, and S. Nuchitprasitchai, &ldquo;Explainable machine learning for cardiovascular disease prediction using BRFSS health indicators,&rdquo; <em>IJACSA</em>, vol. 17, no. 8, pp. 126&ndash;134, 2026. https://thesai.org/Downloads/Volume17No8/Paper_13-Explainable_Machine_Learning_for_Cardiovascular_Disease_Prediction.pdf</p>
+      <p>[9] K. Pytlak, &ldquo;Personal Key Indicators of Heart Disease,&rdquo; Kaggle, 2022. https://www.kaggle.com/datasets/kamilpytlak/personal-key-indicators-of-heart-disease</p>
+      <p>[10] G. Ke et al., &ldquo;LightGBM: A highly efficient gradient boosting decision tree,&rdquo; <em>NeurIPS</em>, vol. 30, pp. 3146&ndash;3154, 2017.</p>
+      <p>[11] T. Chen and C. Guestrin, &ldquo;XGBoost: A scalable tree boosting system,&rdquo; <em>Proc. ACM SIGKDD</em>, pp. 785&ndash;794, 2016, doi: 10.1145/2939672.2939785.</p>
+      <p>[12] L. Breiman, &ldquo;Random forests,&rdquo; <em>Machine Learning</em>, vol. 45, no. 1, pp. 5&ndash;32, 2001.</p>
+      <p>[13] T. Akiba et al., &ldquo;Optuna: A next-generation hyperparameter optimization framework,&rdquo; <em>Proc. ACM SIGKDD</em>, pp. 2623&ndash;2631, 2019.</p>
+      <p>[14] N. V. Chawla et al., &ldquo;SMOTE: Synthetic minority over-sampling technique,&rdquo; <em>JAIR</em>, vol. 16, pp. 321&ndash;357, 2002, doi: 10.1613/jair.953.</p>
+      <p>[15] T. Saito and M. Rehmsmeier, &ldquo;The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets,&rdquo; <em>PLOS ONE</em>, vol. 10, no. 3, p. e0118432, 2015, doi: 10.1371/journal.pone.0118432.</p>
+      <p>[16] W. J. Youden, &ldquo;Index for rating diagnostic tests,&rdquo; <em>Cancer</em>, vol. 3, no. 1, pp. 32&ndash;35, 1950.</p>
+      <p>[17] S. M. Lundberg and S.-I. Lee, &ldquo;A unified approach to interpreting model predictions,&rdquo; <em>NeurIPS</em>, vol. 30, pp. 4766&ndash;4777, 2017.</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

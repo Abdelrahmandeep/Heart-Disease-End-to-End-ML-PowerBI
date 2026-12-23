@@ -56,48 +56,53 @@ async def get_lifestyle_impact(db: AsyncSession = Depends(get_db)):
 
 @router.get("/model-performance")
 async def get_model_performance():
-    """Get ML model performance metrics (static from training)."""
+    """Return verified ML metrics dynamically from final_verified_metrics.json (no hardcoded numbers)."""
+    from app.services.ml_service import ml_service
+
+    primary = ml_service.final_metrics.get("primary")
+    if primary:
+        m = primary.get("metrics_calibrated_youden", {})
+        cis = primary.get("bootstrap_95_cis_calibrated_youden", {})
+        return {
+            "status": "verified",
+            "model_name": primary.get("winning_model_name", ml_service.model_name),
+            "roc_auc": m.get("roc_auc"),
+            "pr_auc": m.get("pr_auc"),
+            "brier": m.get("brier"),
+            "f1_score": m.get("f1"),
+            "recall": m.get("recall"),
+            "specificity": m.get("specificity"),
+            "precision": m.get("precision"),
+            "accuracy": m.get("accuracy"),
+            "threshold": primary.get("threshold_youden", ml_service.threshold),
+            "calibration_method": primary.get("calibration_method"),
+            "n_features": primary.get("n_features"),
+            "test_n": primary.get("test_n"),
+            "bootstrap_95_cis": cis,
+            "hyperparameters": primary.get("winning_hyperparameters", {}),
+        }
+
     return {
-        "model_name": "LightGBM V2 (Optuna-Tuned)",
-        "roc_auc": 0.8404,
-        "pr_auc": 0.3525,
-        "f1_score": 0.3394,
-        "recall": 0.8057,
-        "precision": 0.2150,
-        "accuracy": 0.7316,
-        "threshold": 0.4922,
-        "total_patients_scored": 319795,
-        "hyperparameters": {
-            "n_estimators": 400,
-            "num_leaves": 18,
-            "learning_rate": 0.0162,
-            "min_child_samples": 35,
-            "subsample": 0.6619,
-            "colsample_bytree": 0.5455,
-            "reg_alpha": 4.5306,
-            "is_unbalance": True,
-        },
+        "status": "pending_final_test",
+        "model_name": ml_service.model_name if ml_service.is_loaded else "not_loaded",
+        "roc_auc": None,
+        "pr_auc": None,
+        "brier": None,
+        "f1_score": None,
+        "recall": None,
+        "specificity": None,
+        "precision": None,
+        "accuracy": None,
+        "threshold": ml_service.threshold if ml_service.is_loaded else None,
+        "calibration_method": ml_service.winning_config.get("calibration", {}).get("best_calibration_method"),
+        "n_features": len(ml_service.feature_names) if ml_service.is_loaded else None,
+        "hyperparameters": ml_service.winning_config.get("winning_hyperparameters", {}),
     }
 
 
 @router.get("/feature-importance")
 async def get_feature_importance():
-    """Get top feature importances from the trained model."""
-    # These are the actual SHAP-based importances from training
-    return [
-        {"feature": "Age_Numeric", "importance": 0.1842, "rank": 1},
-        {"feature": "Stroke", "importance": 0.1205, "rank": 2},
-        {"feature": "Diabetic_Binary", "importance": 0.0983, "rank": 3},
-        {"feature": "DiffWalking", "importance": 0.0876, "rank": 4},
-        {"feature": "BMI", "importance": 0.0754, "rank": 5},
-        {"feature": "GenHealth_Ordinal", "importance": 0.0698, "rank": 6},
-        {"feature": "Sex_Binary", "importance": 0.0621, "rank": 7},
-        {"feature": "PhysicalHealth", "importance": 0.0543, "rank": 8},
-        {"feature": "KidneyDisease", "importance": 0.0487, "rank": 9},
-        {"feature": "Smoking_Binary", "importance": 0.0412, "rank": 10},
-        {"feature": "Comorbidity_Count", "importance": 0.0367, "rank": 11},
-        {"feature": "Risk_Score", "importance": 0.0334, "rank": 12},
-        {"feature": "PhysicalActivity_Binary", "importance": 0.0289, "rank": 13},
-        {"feature": "MentalHealth", "importance": 0.0243, "rank": 14},
-        {"feature": "SleepTime", "importance": 0.0198, "rank": 15},
-    ]
+    """Return verified SHAP importances dynamically from feature_importance_final.csv."""
+    from app.services.ml_service import ml_service
+
+    return ml_service.feature_importance

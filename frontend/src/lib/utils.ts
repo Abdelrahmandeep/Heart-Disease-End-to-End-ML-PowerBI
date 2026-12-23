@@ -57,3 +57,35 @@ export function getRiskBgColor(tier: string): string {
       return "bg-white/5 border-border";
   }
 }
+
+/**
+ * Get K-Means patient segment hex color (separate from Risk_Tier).
+ * Labels reflect observed training heart disease rate vs overall train prevalence:
+ *   - "Low Risk" (<0.5x)
+ *   - "Average Risk A" / "Average Risk B" / "Average Risk C" (0.5x-2.0x)
+ *   - "High Risk" (>2.0x)
+ */
+export function getSegmentHexColor(label: string): string {
+  const key = label?.trim().toLowerCase() ?? "";
+  if (key.startsWith("low risk")) return "#27AE60";
+  if (key === "average risk a") return "#3498DB";
+  if (key === "average risk b") return "#F39C12";
+  if (key === "average risk c") return "#E67E22";
+  if (key.startsWith("average risk")) return "#F39C12";
+  if (key.startsWith("high risk")) return "#E74C3C";
+  return "#718096";
+}
+
+/**
+ * Get K-Means patient segment Tailwind text color class (separate from Risk_Tier).
+ */
+export function getSegmentTextColor(label: string): string {
+  const key = label?.trim().toLowerCase() ?? "";
+  if (key.startsWith("low risk")) return "text-success";
+  if (key === "average risk a") return "text-accent";
+  if (key === "average risk b") return "text-warning";
+  if (key === "average risk c") return "text-orange-400";
+  if (key.startsWith("average risk")) return "text-warning";
+  if (key.startsWith("high risk")) return "text-danger";
+  return "text-accent";
+}

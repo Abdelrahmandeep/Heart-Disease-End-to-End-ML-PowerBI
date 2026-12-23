@@ -193,9 +193,9 @@ export default function LandingPage() {
       <section className="max-w-5xl mx-auto px-4 py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <StatCard value={319795} label={t("stats.patients")} />
-          <StatCard value={6} label={t("stats.models")} />
-          <StatCard value={0.84} label={t("stats.roc_auc")} decimals={2} />
-          <StatCard value={81} label={t("stats.recall")} suffix="%" />
+          <StatCard value={7} label={t("stats.models")} />
+          <StatCard value={5} label={t("features.clustering.title")} />
+          <StatCard value={1000} label="Bootstrap CI Resamples" />
         </div>
       </section>
 

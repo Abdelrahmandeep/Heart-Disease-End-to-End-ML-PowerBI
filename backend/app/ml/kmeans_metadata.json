@@ -1,0 +1,123 @@
+{
+  "n_clusters": 5,
+  "cluster_cols": [
+    "BMI",
+    "Age_Numeric",
+    "Risk_Score",
+    "Comorbidity_Count",
+    "Lifestyle_Score",
+    "Health_Score"
+  ],
+  "label_ordering_rule": "Observed TRAIN heart disease rate relative to overall TRAIN prevalence: <0.5x = 'Low Risk', >2.0x = 'High Risk', otherwise 'Average Risk A/B/C/...' in ascending order of train HD rate",
+  "cluster_id_to_label": {
+    "3": "Low Risk",
+    "1": "Average Risk B",
+    "2": "Average Risk C",
+    "0": "Average Risk A",
+    "4": "High Risk"
+  },
+  "train_profiles": [
+    {
+      "cluster_id": 3,
+      "label": "Low Risk",
+      "train_n": 57648,
+      "train_share": 0.2575,
+      "train_hd_prevalence": 0.0071,
+      "mean_BMI": 25.635,
+      "mean_Age_Numeric": 34.028,
+      "mean_Risk_Score": 1.115,
+      "mean_Comorbidity_Count": 0.137,
+      "mean_Lifestyle_Score": 86.0,
+      "mean_Health_Score": 22.026
+    },
+    {
+      "cluster_id": 1,
+      "label": "Average Risk B",
+      "train_n": 66418,
+      "train_share": 0.2967,
+      "train_hd_prevalence": 0.0771,
+      "mean_BMI": 26.22,
+      "mean_Age_Numeric": 67.502,
+      "mean_Risk_Score": 2.314,
+      "mean_Comorbidity_Count": 0.382,
+      "mean_Lifestyle_Score": 86.408,
+      "mean_Health_Score": 21.503
+    },
+    {
+      "cluster_id": 2,
+      "label": "Average Risk C",
+      "train_n": 42308,
+      "train_share": 0.189,
+      "train_hd_prevalence": 0.0828,
+      "mean_BMI": 26.497,
+      "mean_Age_Numeric": 56.058,
+      "mean_Risk_Score": 3.285,
+      "mean_Comorbidity_Count": 0.375,
+      "mean_Lifestyle_Score": 43.307,
+      "mean_Health_Score": 18.601
+    },
+    {
+      "cluster_id": 0,
+      "label": "Average Risk A",
+      "train_n": 27260,
+      "train_share": 0.1218,
+      "train_hd_prevalence": 0.0563,
+      "mean_BMI": 38.635,
+      "mean_Age_Numeric": 48.871,
+      "mean_Risk_Score": 3.641,
+      "mean_Comorbidity_Count": 0.52,
+      "mean_Lifestyle_Score": 71.135,
+      "mean_Health_Score": 18.298
+    },
+    {
+      "cluster_id": 4,
+      "label": "High Risk",
+      "train_n": 30227,
+      "train_share": 0.135,
+      "train_hd_prevalence": 0.2845,
+      "mean_BMI": 31.355,
+      "mean_Age_Numeric": 67.52,
+      "mean_Risk_Score": 5.569,
+      "mean_Comorbidity_Count": 2.167,
+      "mean_Lifestyle_Score": 55.607,
+      "mean_Health_Score": 13.749
+    }
+  ],
+  "val_cross_validation": [
+    {
+      "cluster_id": 3,
+      "label": "Low Risk",
+      "val_n": 12258,
+      "val_mean_calibrated_prob": 0.0075,
+      "val_observed_hd_rate": 0.0079
+    },
+    {
+      "cluster_id": 1,
+      "label": "Average Risk B",
+      "val_n": 14184,
+      "val_mean_calibrated_prob": 0.077,
+      "val_observed_hd_rate": 0.0749
+    },
+    {
+      "cluster_id": 2,
+      "label": "Average Risk C",
+      "val_n": 9077,
+      "val_mean_calibrated_prob": 0.0842,
+      "val_observed_hd_rate": 0.0822
+    },
+    {
+      "cluster_id": 0,
+      "label": "Average Risk A",
+      "val_n": 5921,
+      "val_mean_calibrated_prob": 0.053,
+      "val_observed_hd_rate": 0.0591
+    },
+    {
+      "cluster_id": 4,
+      "label": "High Risk",
+      "val_n": 6527,
+      "val_mean_calibrated_prob": 0.2822,
+      "val_observed_hd_rate": 0.2833
+    }
+  ]
+}

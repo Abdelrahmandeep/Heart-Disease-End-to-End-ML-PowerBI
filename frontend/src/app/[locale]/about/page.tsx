@@ -83,9 +83,10 @@ export default function AboutPage() {
             from the CDC BRFSS 2020 dataset.
           </p>
           <p>
-            Our approach combines <strong>Supervised ML</strong> (LightGBM with Optuna
-            Bayesian optimization achieving <strong>0.8404 ROC-AUC</strong> and{" "}
-            <strong>81% Recall</strong>), <strong>Unsupervised Learning</strong> (K-Means
+            Our approach combines <strong>Supervised ML</strong> (7 benchmarked models
+            tuned with Optuna using leak-free group-aware validation, probability
+            calibration, and parsimony selection — live verified metrics are shown on
+            the Dashboard), <strong>Unsupervised Learning</strong> (train-only K-Means
             clustering into 5 patient segments), and <strong>Data Engineering</strong>{" "}
             (Star Schema with 6 dimension tables) — all integrated into this
             interactive web platform.
@@ -138,7 +139,7 @@ export default function AboutPage() {
           {[
             { label: "Source", value: "CDC BRFSS 2020" },
             { label: "Patients", value: "319,795" },
-            { label: "Features", value: "18 + 25 engineered" },
+            { label: "Split", value: "70 / 15 / 15 (grouped)" },
             { label: "Imbalance Ratio", value: "1:10.7" },
           ].map((item) => (
             <div key={item.label} className="text-center">

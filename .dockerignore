@@ -1,0 +1,30 @@
+# Root Docker ignore — keeps `context: .` build for backend/Dockerfile small and fast.
+# Only backend/ and the single shared features.py are needed inside the backend image.
+
+.git
+.venv
+venv
+env
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.vscode
+.env
+
+# Large data / BI / docs / notebooks / frontend artifacts
+assets/
+database/
+etl/
+frontend/
+power bi/
+sql/
+Machine Learning/
+*.xlsx
+*.csv
+*.pbix
+*.bak
+*.pdf
+*.md
+*.png
+*.html

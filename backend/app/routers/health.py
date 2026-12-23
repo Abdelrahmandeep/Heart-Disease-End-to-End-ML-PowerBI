@@ -18,5 +18,5 @@ async def health_check():
         "status": "healthy",
         "version": settings.APP_VERSION,
         "model_loaded": ml_service.is_loaded,
-        "model_version": "LightGBM V2" if ml_service.is_loaded else "not loaded",
+        "model_version": ml_service.model_name if ml_service.is_loaded else "not loaded",
     }

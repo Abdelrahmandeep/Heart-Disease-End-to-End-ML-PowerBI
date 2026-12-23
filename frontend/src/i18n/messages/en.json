@@ -28,7 +28,7 @@
     "subtitle": "Built with cutting-edge technology for accurate and explainable predictions",
     "ai_prediction": {
       "title": "AI Prediction",
-      "description": "LightGBM V2 model optimized with Bayesian hyperparameter tuning for maximum accuracy"
+      "description": "Calibrated, Optuna-tuned classifier selected via leak-free group-aware validation"
     },
     "shap": {
       "title": "Explainable AI",

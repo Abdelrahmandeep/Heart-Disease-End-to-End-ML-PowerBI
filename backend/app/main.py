@@ -48,8 +48,8 @@ async def lifespan(app: FastAPI):
 
         candidate_model_paths = [
             settings.MODEL_PATH,
-            os.path.join(app_dir, "ml", "best_model_v2.pkl"),
-            os.path.join(root_dir, "Machine Learning", "outputs", "v2", "best_model_v2.pkl"),
+            os.path.join(app_dir, "ml", "winning_model.pkl"),
+            os.path.join(root_dir, "Machine Learning", "outputs", "verified", "artifacts", "primary", "winning_model.pkl"),
         ]
         
         resolved_model_path = next((p for p in candidate_model_paths if os.path.exists(p)), None)

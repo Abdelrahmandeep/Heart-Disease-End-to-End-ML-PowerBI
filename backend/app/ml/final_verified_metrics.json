@@ -1,0 +1,711 @@
+{
+  "primary": {
+    "mode": "primary",
+    "quick_mode": false,
+    "seed": 42,
+    "timestamp": "2026-12-23T17:37:32",
+    "test_n": 47967,
+    "test_positive_count": 4104,
+    "test_positive_rate": 0.085559,
+    "winning_model_name": "LightGBM",
+    "winning_strategy": "class_weight",
+    "winning_hyperparameters": {
+      "n_estimators": 600,
+      "num_leaves": 15,
+      "learning_rate": 0.013697411322973887,
+      "min_child_samples": 34,
+      "subsample": 0.6011116074816736,
+      "colsample_bytree": 0.8471909000956831,
+      "reg_alpha": 0.06503713350905774,
+      "reg_lambda": 0.047267555587476924
+    },
+    "feature_set_name": "no_bmi_30",
+    "n_features": 30,
+    "feature_cols": [
+      "Smoking",
+      "AlcoholDrinking",
+      "Stroke",
+      "PhysicalHealth",
+      "MentalHealth",
+      "DiffWalking",
+      "Sex",
+      "PhysicalActivity",
+      "GenHealth",
+      "SleepTime",
+      "Asthma",
+      "KidneyDisease",
+      "SkinCancer",
+      "Age_Numeric",
+      "Age_Group",
+      "Diabetic_Binary",
+      "Comorbidity_Count",
+      "Comorbidity_Level",
+      "Lifestyle_Score",
+      "Lifestyle_Category",
+      "Health_Score",
+      "Sleep_Quality",
+      "Race_Asian",
+      "Race_Black",
+      "Race_Hispanic",
+      "Race_Other",
+      "Race_White",
+      "Smoke_Diabetes",
+      "Comorbidity_Age",
+      "Stroke_Kidney"
+    ],
+    "calibration_method": "isotonic",
+    "threshold_youden": 0.09331,
+    "metrics_uncalibrated_0_50": {
+      "threshold": 0.5,
+      "roc_auc": 0.843942,
+      "pr_auc": 0.35053,
+      "brier": 0.169067,
+      "log_loss": 0.495057,
+      "f1": 0.340591,
+      "recall": 0.809942,
+      "specificity": 0.724346,
+      "precision": 0.215634,
+      "accuracy": 0.73167,
+      "tn": 31772,
+      "fp": 12091,
+      "fn": 780,
+      "tp": 3324
+    },
+    "metrics_calibrated_0_50": {
+      "threshold": 0.5,
+      "roc_auc": 0.843684,
+      "pr_auc": 0.339514,
+      "brier": 0.065307,
+      "log_loss": 0.225176,
+      "f1": 0.142402,
+      "recall": 0.081628,
+      "specificity": 0.993936,
+      "precision": 0.557404,
+      "accuracy": 0.91588,
+      "tn": 43597,
+      "fp": 266,
+      "fn": 3769,
+      "tp": 335
+    },
+    "metrics_calibrated_youden": {
+      "threshold": 0.09331,
+      "roc_auc": 0.843684,
+      "pr_auc": 0.339514,
+      "brier": 0.065307,
+      "log_loss": 0.225176,
+      "f1": 0.33707,
+      "recall": 0.817008,
+      "specificity": 0.716435,
+      "precision": 0.212336,
+      "accuracy": 0.72504,
+      "tn": 31425,
+      "fp": 12438,
+      "fn": 751,
+      "tp": 3353
+    },
+    "bootstrap_n_resamples": 1000,
+    "bootstrap_95_cis_calibrated_youden": {
+      "roc_auc": {
+        "ci_low_95": 0.838056,
+        "ci_high_95": 0.849386
+      },
+      "pr_auc": {
+        "ci_low_95": 0.327364,
+        "ci_high_95": 0.351916
+      },
+      "brier": {
+        "ci_low_95": 0.064642,
+        "ci_high_95": 0.065993
+      },
+      "f1": {
+        "ci_low_95": 0.332416,
+        "ci_high_95": 0.342267
+      },
+      "recall": {
+        "ci_low_95": 0.805306,
+        "ci_high_95": 0.82846
+      },
+      "specificity": {
+        "ci_low_95": 0.712104,
+        "ci_high_95": 0.72079
+      },
+      "precision": {
+        "ci_low_95": 0.20914,
+        "ci_high_95": 0.215882
+      },
+      "accuracy": {
+        "ci_low_95": 0.721161,
+        "ci_high_95": 0.729085
+      }
+    },
+    "bootstrap_95_cis_calibrated_0_50": {
+      "roc_auc": {
+        "ci_low_95": 0.838056,
+        "ci_high_95": 0.849386
+      },
+      "pr_auc": {
+        "ci_low_95": 0.327364,
+        "ci_high_95": 0.351916
+      },
+      "brier": {
+        "ci_low_95": 0.064642,
+        "ci_high_95": 0.065993
+      },
+      "f1": {
+        "ci_low_95": 0.128628,
+        "ci_high_95": 0.155925
+      },
+      "recall": {
+        "ci_low_95": 0.073099,
+        "ci_high_95": 0.089912
+      },
+      "specificity": {
+        "ci_low_95": 0.993138,
+        "ci_high_95": 0.994621
+      },
+      "precision": {
+        "ci_low_95": 0.521237,
+        "ci_high_95": 0.595946
+      },
+      "accuracy": {
+        "ci_low_95": 0.914962,
+        "ci_high_95": 0.916839
+      }
+    },
+    "all_models_test_at_0_50": [
+      {
+        "model_name": "LightGBM",
+        "selected": true,
+        "threshold": 0.5,
+        "roc_auc": 0.843942,
+        "pr_auc": 0.35053,
+        "brier": 0.169067,
+        "log_loss": 0.495057,
+        "f1": 0.340591,
+        "recall": 0.809942,
+        "specificity": 0.724346,
+        "precision": 0.215634,
+        "accuracy": 0.73167,
+        "tn": 31772,
+        "fp": 12091,
+        "fn": 780,
+        "tp": 3324
+      },
+      {
+        "model_name": "Logistic_Regression",
+        "selected": false,
+        "threshold": 0.5,
+        "roc_auc": 0.841299,
+        "pr_auc": 0.346339,
+        "brier": 0.168468,
+        "log_loss": 0.502867,
+        "f1": 0.345817,
+        "recall": 0.789717,
+        "specificity": 0.740123,
+        "precision": 0.22138,
+        "accuracy": 0.744366,
+        "tn": 32464,
+        "fp": 11399,
+        "fn": 863,
+        "tp": 3241
+      },
+      {
+        "model_name": "LR_Raw_Baseline",
+        "selected": false,
+        "threshold": 0.5,
+        "roc_auc": 0.8408,
+        "pr_auc": 0.34609,
+        "brier": 0.167475,
+        "log_loss": 0.504562,
+        "f1": 0.349051,
+        "recall": 0.78192,
+        "specificity": 0.747532,
+        "precision": 0.224673,
+        "accuracy": 0.750474,
+        "tn": 32789,
+        "fp": 11074,
+        "fn": 895,
+        "tp": 3209
+      },
+      {
+        "model_name": "MLP",
+        "selected": false,
+        "threshold": 0.5,
+        "roc_auc": 0.843261,
+        "pr_auc": 0.349062,
+        "brier": 0.065314,
+        "log_loss": 0.22537,
+        "f1": 0.1105,
+        "recall": 0.06116,
+        "specificity": 0.995714,
+        "precision": 0.571754,
+        "accuracy": 0.915755,
+        "tn": 43675,
+        "fp": 188,
+        "fn": 3853,
+        "tp": 251
+      },
+      {
+        "model_name": "Random_Forest",
+        "selected": false,
+        "threshold": 0.5,
+        "roc_auc": 0.839166,
+        "pr_auc": 0.341102,
+        "brier": 0.164988,
+        "log_loss": 0.489135,
+        "f1": 0.338046,
+        "recall": 0.795322,
+        "specificity": 0.72772,
+        "precision": 0.214638,
+        "accuracy": 0.733504,
+        "tn": 31920,
+        "fp": 11943,
+        "fn": 840,
+        "tp": 3264
+      },
+      {
+        "model_name": "Stacking_Ensemble",
+        "selected": false,
+        "threshold": 0.5,
+        "roc_auc": 0.843591,
+        "pr_auc": 0.350252,
+        "brier": 0.168859,
+        "log_loss": 0.502355,
+        "f1": 0.34432,
+        "recall": 0.804337,
+        "specificity": 0.731687,
+        "precision": 0.219044,
+        "accuracy": 0.737903,
+        "tn": 32094,
+        "fp": 11769,
+        "fn": 803,
+        "tp": 3301
+      },
+      {
+        "model_name": "XGBoost",
+        "selected": false,
+        "threshold": 0.5,
+        "roc_auc": 0.842682,
+        "pr_auc": 0.348267,
+        "brier": 0.169293,
+        "log_loss": 0.498978,
+        "f1": 0.340369,
+        "recall": 0.809454,
+        "specificity": 0.724278,
+        "precision": 0.21549,
+        "accuracy": 0.731565,
+        "tn": 31769,
+        "fp": 12094,
+        "fn": 782,
+        "tp": 3322
+      }
+    ],
+    "kmeans_test_profiles": [
+      {
+        "cluster_id": 3,
+        "label": "Low Risk",
+        "test_n": 12345,
+        "test_share": 0.2574,
+        "test_mean_calibrated_prob": 0.0075,
+        "test_observed_hd_rate": 0.0071,
+        "test_mean_risk_score": 1.114
+      },
+      {
+        "cluster_id": 1,
+        "label": "Average Risk B",
+        "test_n": 14329,
+        "test_share": 0.2987,
+        "test_mean_calibrated_prob": 0.0767,
+        "test_observed_hd_rate": 0.0746,
+        "test_mean_risk_score": 2.309
+      },
+      {
+        "cluster_id": 2,
+        "label": "Average Risk C",
+        "test_n": 8885,
+        "test_share": 0.1852,
+        "test_mean_calibrated_prob": 0.0827,
+        "test_observed_hd_rate": 0.0855,
+        "test_mean_risk_score": 3.275
+      },
+      {
+        "cluster_id": 0,
+        "label": "Average Risk A",
+        "test_n": 5747,
+        "test_share": 0.1198,
+        "test_mean_calibrated_prob": 0.0541,
+        "test_observed_hd_rate": 0.0569,
+        "test_mean_risk_score": 3.628
+      },
+      {
+        "cluster_id": 4,
+        "label": "High Risk",
+        "test_n": 6661,
+        "test_share": 0.1389,
+        "test_mean_calibrated_prob": 0.2819,
+        "test_observed_hd_rate": 0.2792,
+        "test_mean_risk_score": 5.557
+      }
+    ],
+    "consistency_assertions": {
+      "no_forbidden_features": true,
+      "cm_matches_metrics_within_0_0001": true,
+      "roc_legend_matches_table_within_0_0001": true,
+      "pr_legend_matches_table_within_0_0001": true
+    },
+    "xai": {
+      "model_name": "LightGBM",
+      "top_10_features": [
+        {
+          "feature": "Age_Numeric",
+          "mean_abs_shap": 0.7235661172809349,
+          "rank": 1
+        },
+        {
+          "feature": "Comorbidity_Age",
+          "mean_abs_shap": 0.39494562341289374,
+          "rank": 2
+        },
+        {
+          "feature": "Health_Score",
+          "mean_abs_shap": 0.34334536074529676,
+          "rank": 3
+        },
+        {
+          "feature": "Sex",
+          "mean_abs_shap": 0.3116801487487157,
+          "rank": 4
+        },
+        {
+          "feature": "GenHealth",
+          "mean_abs_shap": 0.13144815150911648,
+          "rank": 5
+        },
+        {
+          "feature": "Smoking",
+          "mean_abs_shap": 0.10683786689184938,
+          "rank": 6
+        },
+        {
+          "feature": "Age_Group",
+          "mean_abs_shap": 0.09854784308871005,
+          "rank": 7
+        },
+        {
+          "feature": "Lifestyle_Score",
+          "mean_abs_shap": 0.08086454270981315,
+          "rank": 8
+        },
+        {
+          "feature": "Stroke",
+          "mean_abs_shap": 0.0668700842738553,
+          "rank": 9
+        },
+        {
+          "feature": "PhysicalHealth",
+          "mean_abs_shap": 0.048660230967444845,
+          "rank": 10
+        }
+      ],
+      "pdp_features": [
+        "Age_Numeric",
+        "Comorbidity_Age",
+        "Health_Score"
+      ],
+      "learning_curve_rows": [
+        {
+          "fraction": 0.2,
+          "train_size_mean": 9949,
+          "train_roc_auc_mean": 0.902111,
+          "train_roc_auc_std": 0.001768,
+          "cv_val_roc_auc_mean": 0.831106,
+          "cv_val_roc_auc_std": 0.002434,
+          "gap": 0.071005
+        },
+        {
+          "fraction": 0.4,
+          "train_size_mean": 19899,
+          "train_roc_auc_mean": 0.884058,
+          "train_roc_auc_std": 0.002263,
+          "cv_val_roc_auc_mean": 0.837633,
+          "cv_val_roc_auc_std": 0.002746,
+          "gap": 0.046425
+        },
+        {
+          "fraction": 0.6,
+          "train_size_mean": 29848,
+          "train_roc_auc_mean": 0.871391,
+          "train_roc_auc_std": 0.001974,
+          "cv_val_roc_auc_mean": 0.839657,
+          "cv_val_roc_auc_std": 0.002183,
+          "gap": 0.031734
+        },
+        {
+          "fraction": 0.8,
+          "train_size_mean": 39798,
+          "train_roc_auc_mean": 0.864695,
+          "train_roc_auc_std": 0.000464,
+          "cv_val_roc_auc_mean": 0.841052,
+          "cv_val_roc_auc_std": 0.00219,
+          "gap": 0.023643
+        },
+        {
+          "fraction": 1.0,
+          "train_size_mean": 49747,
+          "train_roc_auc_mean": 0.86156,
+          "train_roc_auc_std": 0.000933,
+          "cv_val_roc_auc_mean": 0.841366,
+          "cv_val_roc_auc_std": 0.002479,
+          "gap": 0.020194
+        }
+      ]
+    }
+  },
+  "sensitivity": {
+    "mode": "sensitivity",
+    "quick_mode": false,
+    "seed": 42,
+    "timestamp": "2026-12-23T17:38:06",
+    "test_n": 45255,
+    "test_positive_count": 4089,
+    "test_positive_rate": 0.090355,
+    "winning_model_name": "LightGBM",
+    "winning_strategy": "class_weight",
+    "winning_hyperparameters": {
+      "n_estimators": 600,
+      "num_leaves": 15,
+      "learning_rate": 0.013697411322973887,
+      "min_child_samples": 34,
+      "subsample": 0.6011116074816736,
+      "colsample_bytree": 0.8471909000956831,
+      "reg_alpha": 0.06503713350905774,
+      "reg_lambda": 0.047267555587476924
+    },
+    "feature_set_name": "no_bmi_30",
+    "n_features": 30,
+    "feature_cols": [
+      "Smoking",
+      "AlcoholDrinking",
+      "Stroke",
+      "PhysicalHealth",
+      "MentalHealth",
+      "DiffWalking",
+      "Sex",
+      "PhysicalActivity",
+      "GenHealth",
+      "SleepTime",
+      "Asthma",
+      "KidneyDisease",
+      "SkinCancer",
+      "Age_Numeric",
+      "Age_Group",
+      "Diabetic_Binary",
+      "Comorbidity_Count",
+      "Comorbidity_Level",
+      "Lifestyle_Score",
+      "Lifestyle_Category",
+      "Health_Score",
+      "Sleep_Quality",
+      "Race_Asian",
+      "Race_Black",
+      "Race_Hispanic",
+      "Race_Other",
+      "Race_White",
+      "Smoke_Diabetes",
+      "Comorbidity_Age",
+      "Stroke_Kidney"
+    ],
+    "calibration_method": "isotonic",
+    "threshold_youden": 0.074766,
+    "metrics_uncalibrated_0_50": {
+      "threshold": 0.5,
+      "roc_auc": 0.838487,
+      "pr_auc": 0.355992,
+      "brier": 0.170361,
+      "log_loss": 0.498542,
+      "f1": 0.346552,
+      "recall": 0.806799,
+      "specificity": 0.716975,
+      "precision": 0.220669,
+      "accuracy": 0.725091,
+      "tn": 29515,
+      "fp": 11651,
+      "fn": 790,
+      "tp": 3299
+    },
+    "metrics_calibrated_0_50": {
+      "threshold": 0.5,
+      "roc_auc": 0.838045,
+      "pr_auc": 0.344738,
+      "brier": 0.068722,
+      "log_loss": 0.23604,
+      "f1": 0.11553,
+      "recall": 0.063585,
+      "specificity": 0.996308,
+      "precision": 0.631068,
+      "accuracy": 0.912032,
+      "tn": 41014,
+      "fp": 152,
+      "fn": 3829,
+      "tp": 260
+    },
+    "metrics_calibrated_youden": {
+      "threshold": 0.074766,
+      "roc_auc": 0.838045,
+      "pr_auc": 0.344738,
+      "brier": 0.068722,
+      "log_loss": 0.23604,
+      "f1": 0.342998,
+      "recall": 0.817315,
+      "specificity": 0.707137,
+      "precision": 0.217041,
+      "accuracy": 0.717092,
+      "tn": 29110,
+      "fp": 12056,
+      "fn": 747,
+      "tp": 3342
+    },
+    "bootstrap_n_resamples": 1000,
+    "bootstrap_95_cis_calibrated_youden": {
+      "roc_auc": {
+        "ci_low_95": 0.832071,
+        "ci_high_95": 0.843481
+      },
+      "pr_auc": {
+        "ci_low_95": 0.331379,
+        "ci_high_95": 0.357028
+      },
+      "brier": {
+        "ci_low_95": 0.068057,
+        "ci_high_95": 0.069471
+      },
+      "f1": {
+        "ci_low_95": 0.337757,
+        "ci_high_95": 0.347738
+      },
+      "recall": {
+        "ci_low_95": 0.805081,
+        "ci_high_95": 0.828809
+      },
+      "specificity": {
+        "ci_low_95": 0.702787,
+        "ci_high_95": 0.711632
+      },
+      "precision": {
+        "ci_low_95": 0.213593,
+        "ci_high_95": 0.220289
+      },
+      "accuracy": {
+        "ci_low_95": 0.713069,
+        "ci_high_95": 0.721268
+      }
+    },
+    "bootstrap_95_cis_calibrated_0_50": {
+      "roc_auc": {
+        "ci_low_95": 0.832071,
+        "ci_high_95": 0.843481
+      },
+      "pr_auc": {
+        "ci_low_95": 0.331379,
+        "ci_high_95": 0.357028
+      },
+      "brier": {
+        "ci_low_95": 0.068057,
+        "ci_high_95": 0.069471
+      },
+      "f1": {
+        "ci_low_95": 0.102643,
+        "ci_high_95": 0.128567
+      },
+      "recall": {
+        "ci_low_95": 0.056248,
+        "ci_high_95": 0.071411
+      },
+      "specificity": {
+        "ci_low_95": 0.9957,
+        "ci_high_95": 0.996867
+      },
+      "precision": {
+        "ci_low_95": 0.584104,
+        "ci_high_95": 0.673924
+      },
+      "accuracy": {
+        "ci_low_95": 0.911126,
+        "ci_high_95": 0.91285
+      }
+    },
+    "all_models_test_at_0_50": [
+      {
+        "model_name": "LightGBM",
+        "selected": true,
+        "threshold": 0.5,
+        "roc_auc": 0.838487,
+        "pr_auc": 0.355992,
+        "brier": 0.170361,
+        "log_loss": 0.498542,
+        "f1": 0.346552,
+        "recall": 0.806799,
+        "specificity": 0.716975,
+        "precision": 0.220669,
+        "accuracy": 0.725091,
+        "tn": 29515,
+        "fp": 11651,
+        "fn": 790,
+        "tp": 3299
+      }
+    ],
+    "kmeans_test_profiles": [
+      {
+        "cluster_id": 4,
+        "label": "Low Risk",
+        "test_n": 11754,
+        "test_share": 0.2597,
+        "test_mean_calibrated_prob": 0.0074,
+        "test_observed_hd_rate": 0.0083,
+        "test_mean_risk_score": 1.13
+      },
+      {
+        "cluster_id": 2,
+        "label": "Average Risk C",
+        "test_n": 13156,
+        "test_share": 0.2907,
+        "test_mean_calibrated_prob": 0.0885,
+        "test_observed_hd_rate": 0.0895,
+        "test_mean_risk_score": 2.423
+      },
+      {
+        "cluster_id": 3,
+        "label": "Average Risk B",
+        "test_n": 8357,
+        "test_share": 0.1847,
+        "test_mean_calibrated_prob": 0.0807,
+        "test_observed_hd_rate": 0.0803,
+        "test_mean_risk_score": 3.275
+      },
+      {
+        "cluster_id": 0,
+        "label": "Average Risk A",
+        "test_n": 5545,
+        "test_share": 0.1225,
+        "test_mean_calibrated_prob": 0.0525,
+        "test_observed_hd_rate": 0.0536,
+        "test_mean_risk_score": 3.608
+      },
+      {
+        "cluster_id": 1,
+        "label": "High Risk",
+        "test_n": 6443,
+        "test_share": 0.1424,
+        "test_mean_calibrated_prob": 0.2926,
+        "test_observed_hd_rate": 0.2865,
+        "test_mean_risk_score": 5.592
+      }
+    ],
+    "consistency_assertions": {
+      "no_forbidden_features": true,
+      "cm_matches_metrics_within_0_0001": true,
+      "roc_legend_matches_table_within_0_0001": true,
+      "pr_legend_matches_table_within_0_0001": true
+    }
+  }
+}
